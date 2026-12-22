@@ -1,6 +1,6 @@
 {
     "name": "node-red-node-web-nodes",
-    "version": "0.4.3",
+    "version": "0.5.0",
     "description": "A collection of Node-RED nodes for popular web services.",
     "homepage": "http://nodered.org",
     "license": "Apache-2.0",
@@ -30,12 +30,12 @@
         "jawbone"
     ],
     "devDependencies": {
-        "aws-sdk": "^2.1659.0",
+        "aws-sdk": "^2.1693.0",
         "backoff": "^2.5.0",
         "clone": "^2.1.2",
-        "dropbox": "^10.20.0",
+        "dropbox": "^10.66.0",
         "fs-extra": "^9.0.1",
-        "grunt": "^1.2.0",
+        "grunt": "^1.6.3",
         "grunt-cli": "^1.4.3",
         "grunt-contrib-jshint": "^2.1.0",
         "grunt-jscs": "^3.0.1",
@@ -43,18 +43,18 @@
         "grunt-simple-mocha": "^0.4.1",
         "instagram-node": "^0.5.8",
         "is-utf8": "^0.2.1",
-        "minimatch": "^9.0.0",
+        "minimatch": "^9.0.9",
         "mocha": "^6.2.3",
         "nock": "^11.9.1",
-        "node-red": "^4.0.2",
-        "node-red-node-test-helper": "~0.3.4",
+        "node-red": "^5.0.11",
+        "node-red-node-test-helper": "~0.3.6",
         "oauth": "~0.9.11",
         "request": "^2.88.2",
         "should": "^13.2.3",
         "should-sinon": "^0.0.6",
         "sinon": "~8.0.4",
         "supertest": "^4.0.2",
-        "xml2js": "^0.4.0"
+        "xml2js": "^0.6.2"
     },
     "engines": {
         "node": ">=8.0.0"
