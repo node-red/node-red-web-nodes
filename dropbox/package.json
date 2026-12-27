@@ -5,7 +5,10 @@
     "dependencies": {
         "dropbox": "^10.32.0",
         "is-utf8": "^0.2.1",
-        "minimatch": "^9.0.9"
+        "minimatch": "^11.0.28"
+    },
+    "engines": {
+        "node": ">=20"
     },
     "repository": {
         "type": "git",
