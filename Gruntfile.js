@@ -42,6 +42,9 @@ module.exports = function(grunt) {
             }
         },
         inlinelint: {
+            options: {
+                esversion: 11 // as in .jshintrc, which is not picked up for inline scripts
+            },
             html: ['*/*.html']
         }
     });

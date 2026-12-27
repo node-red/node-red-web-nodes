@@ -23,6 +23,14 @@ var nock = require("nock");
 
 describe('aws nodes', function() {
 
+    // fail at once, rather than call AWS, if a request is not mocked
+    before(function() {
+        nock.disableNetConnect();
+        nock.enableNetConnect('127.0.0.1');
+    });
+
+    after(function() { nock.enableNetConnect(); });
+
     beforeEach(function (done) { helper.startServer(done); });
 
     afterEach(function(done) {
@@ -61,7 +69,7 @@ describe('aws nodes', function() {
     describe("watch node", function() {
         if (!nock) return;
         it('should report file add event', function(done) {
-            nock('https://foobar.s3.amazonaws.com:443')
+            nock('https://foobar.s3.eu-west-1.amazonaws.com:443')
                 .get('/')
                 .reply(200, "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<ListBucketResult xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\"><Name>foobar</Name><Prefix></Prefix><Marker></Marker><MaxKeys>1000</MaxKeys><IsTruncated>false</IsTruncated></ListBucketResult>", {
                     'x-amz-id-2': 'ABCDEF', 'x-amz-request-id': 'GHIJKL',
@@ -108,7 +116,7 @@ describe('aws nodes', function() {
         });
 
         it('should report file delete event', function(done) {
-            nock('https://foobar.s3.amazonaws.com:443')
+            nock('https://foobar.s3.eu-west-1.amazonaws.com:443')
                 .get('/')
                 .reply(200, "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<ListBucketResult xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\"><Name>foobar</Name><Prefix></Prefix><Marker></Marker><MaxKeys>1000</MaxKeys><IsTruncated>false</IsTruncated><Contents><Key>baz.txt</Key><LastModified>2014-10-28T13:28:24.000Z</LastModified><ETag>&quot;6f5902ac237024bdd0c176cb93063dc4&quot;</ETag><Size>12</Size><Owner><ID>F00B00</ID><DisplayName>testing123</DisplayName></Owner><StorageClass>STANDARD</StorageClass></Contents></ListBucketResult>", {
                     'x-amz-id-2': 'ABCDEF2', 'x-amz-request-id': 'GHIJKL2',
@@ -155,7 +163,7 @@ describe('aws nodes', function() {
         });
 
         it('should report no event when there is no change', function(done) {
-            nock('https://foobar.s3.amazonaws.com:443')
+            nock('https://foobar.s3.eu-west-1.amazonaws.com:443')
                 .get('/')
                 .reply(200, "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<ListBucketResult xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\"><Name>foobar</Name><Prefix></Prefix><Marker></Marker><MaxKeys>1000</MaxKeys><IsTruncated>false</IsTruncated><Contents><Key>baz.txt</Key><LastModified>2014-10-28T13:28:24.000Z</LastModified><ETag>&quot;6f5902ac237024bdd0c176cb93063dc4&quot;</ETag><Size>12</Size><Owner><ID>F00B00</ID><DisplayName>testing123</DisplayName></Owner><StorageClass>STANDARD</StorageClass></Contents></ListBucketResult>", {
                     'x-amz-id-2': 'ABCDEF2', 'x-amz-request-id': 'GHIJKL2',
@@ -204,7 +212,7 @@ describe('aws nodes', function() {
         });
 
         it('should report event when filepattern matches', function(done) {
-            nock('https://foobar.s3.amazonaws.com:443')
+            nock('https://foobar.s3.eu-west-1.amazonaws.com:443')
                 .get('/')
                 .reply(200, "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<ListBucketResult xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\"><Name>hindessm-nr</Name><Prefix></Prefix><Marker></Marker><MaxKeys>1000</MaxKeys><IsTruncated>false</IsTruncated><Contents><Key>test/</Key><LastModified>2014-10-28T13:49:23.000Z</LastModified><ETag>&quot;d41d8cd98f00b204e9800998ecf8427e&quot;</ETag><Size>0</Size><Owner><ID>F00B00</ID><DisplayName>amazon12623</DisplayName></Owner><StorageClass>STANDARD</StorageClass></Contents></ListBucketResult>", {
                     'x-amz-id-2': 'ABCDEF2', 'x-amz-request-id': 'GHIJKL2',
@@ -252,7 +260,7 @@ describe('aws nodes', function() {
         });
 
         it('should report no event when filepattern does not match', function(done) {
-            nock('https://foobar.s3.amazonaws.com:443')
+            nock('https://foobar.s3.eu-west-1.amazonaws.com:443')
                 .get('/')
                 .reply(200, "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<ListBucketResult xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\"><Name>hindessm-nr</Name><Prefix></Prefix><Marker></Marker><MaxKeys>1000</MaxKeys><IsTruncated>false</IsTruncated><Contents><Key>test/</Key><LastModified>2014-10-28T13:49:23.000Z</LastModified><ETag>&quot;d41d8cd98f00b204e9800998ecf8427e&quot;</ETag><Size>0</Size><Owner><ID>F00B00</ID><DisplayName>amazon12623</DisplayName></Owner><StorageClass>STANDARD</StorageClass></Contents></ListBucketResult>", {
                     'x-amz-id-2': 'ABCDEF2', 'x-amz-request-id': 'GHIJKL2',
@@ -305,7 +313,7 @@ describe('aws nodes', function() {
     describe("query node", function() {
         if (!nock) return;
         it('should fetch file', function(done) {
-            nock('https://foobar.s3.amazonaws.com:443')
+            nock('https://foobar.s3.eu-west-1.amazonaws.com:443')
                 .get('/foobar.txt')
                 .reply(200, "hello\n", {
                     'x-amz-id-2': 'ABCDE',
@@ -349,7 +357,7 @@ describe('aws nodes', function() {
     describe("output node", function() {
         if (!nock) return;
         it('should upload msg.payload', function(done) {
-            nock('https://foobar.s3.amazonaws.com:443')
+            nock('https://foobar.s3.eu-west-1.amazonaws.com:443')
                 .get('/')
                 .reply(200, "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<ListBucketResult xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\"><Name>foobar</Name><Prefix></Prefix><Marker></Marker><MaxKeys>1000</MaxKeys><IsTruncated>false</IsTruncated></ListBucketResult>",
                        { 'x-amz-id-2': 'ABCD1', 'x-amz-request-id': 'EFGH1',
