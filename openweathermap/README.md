@@ -4,6 +4,8 @@ node-red-node-openweathermap
 A <a href="http://nodered.org" target="_new">Node-RED</a> node that gets the
 weather report and forecast from OpenWeatherMap.
 
+Requires Node.js 22.13.0 or later.
+
 Install
 -------
 

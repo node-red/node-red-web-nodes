@@ -2,6 +2,9 @@
     "name"          : "node-red-node-google",
     "version"       : "0.2.3",
     "description"   : "A set of Node-RED nodes to access various Google services",
+    "engines"       : {
+        "node": ">=22.13.0"
+    },
     "dependencies"  : {
         "clone": "^0.1.11",
         "minimatch": "^3.0.4",

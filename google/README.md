@@ -6,6 +6,8 @@ node-red-node-google
 <a href="http://nodered.org" target="_new">Node-RED</a> nodes to access various
 Google services, including calendar, directions, geocoding and places.
 
+Requires Node.js 22.13.0 or later.
+
 Install
 -------
 
