@@ -4,6 +4,8 @@ node-red-node-aws
 A <a href="http://nodered.org" target="_new">Node-RED</a> node to watch, send
 and receive files from an Amazon S3 bucket.
 
+Requires Node.js 22.13.0 or later.
+
 Install
 -------
 

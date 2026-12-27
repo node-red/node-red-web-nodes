@@ -3,6 +3,8 @@ node-red-web-nodes
 
 A collection of [node-red](http://nodered.org) nodes aimed at web services
 
+Requires Node.js 22.13.0 or later.
+
 ### Installation
 
 This repository acts as an overall store for these nodes - and is not

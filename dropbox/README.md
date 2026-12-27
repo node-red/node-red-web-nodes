@@ -4,6 +4,8 @@ node-red-node-dropbox
 <a href="http://nodered.org" target="_new">Node-RED</a> nodes to watch, save
 and retrieve files from Dropbox.
 
+Requires Node.js 22.13.0 or later.
+
 Install
 -------
 

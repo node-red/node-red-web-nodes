@@ -17,8 +17,9 @@
 var should = require("should");
 var weatherNode = require("../../openweathermap/weather.js");
 var helper = require("node-red-node-test-helper");
-var nock = require("nock");
 var sinon = require("sinon");
+var http = require("http");
+var realFetch = global.fetch;
 
 describe('weather nodes', function() {
 
@@ -42,31 +43,23 @@ describe('weather nodes', function() {
     };
 
     beforeEach(function(done) {
-        if (nock) {
-            var scope = nock('http://api.openweathermap.org')
-            //used to return normal data on a city/country call
-                .get('/data/2.5/weather?lang=en&q=london,england&APPID=12345')
-                .reply(200, {"coord":{"lon":-0.13,"lat":51.51},"sys":{"type":1,"id":5091,"message":0.0434,"country":"GB","sunrise":1412748812,"sunset":1412788938},"weather":[{"id":802,"main":"Clouds","description":"scattered clouds","icon":"03d"}],"base":"cmc stations","main":{"temp":290.12,"pressure":994,"humidity":63,"temp_min":289.15,"temp_max":291.15},"wind":{"speed":8.7,"deg":220,"var_beg":190,"var_end":250},"clouds":{"all":40},"dt":1412776848,"id":2643743,"name":"London","cod":200})
-
-            //used to return a fail error
-                .get('/data/2.5/weather?lang=en&q=fail,fail&APPID=12345')
-                .reply(200,{message:"Error: Not found city"})
-
-            //used to return normal data on a lat/lon call
-                .get('/data/2.5/weather?lang=en&lat=51.51&lon=-0.13&APPID=12345')
-                .reply(200, {"coord":{"lon":-0.13,"lat":51.51},"sys":{"type":1,"id":5091,"message":0.0434,"country":"GB","sunrise":1412748812,"sunset":1412788938},"weather":[{"id":802,"main":"Clouds","description":"scattered clouds","icon":"03d"}],"base":"cmc stations","main":{"temp":290.12,"pressure":994,"humidity":63,"temp_min":289.15,"temp_max":291.15},"wind":{"speed":8.7,"deg":220,"var_beg":190,"var_end":250},"clouds":{"all":40},"dt":1412776848,"id":2643743,"name":"London","cod":200})
-
-            //used to return a slightly different data set to normality. Used solely in the inject node test.
-                .get('/data/2.5/weather?lang=en&q=test,test&APPID=12345')
-                .reply(200, {"coord":{"lon":-0.13,"lat":51.51},"sys":{"type":1,"id":5091,"message":0.0434,"country":"GB","sunrise":1412748812,"sunset":1412788938},"weather":[{"id":802,"main":"Different","description":"scattered clouds","icon":"03d"}],"base":"cmc stations","main":{"temp":290.12,"pressure":994,"humidity":63,"temp_min":289.15,"temp_max":291.15},"wind":{"speed":8.7,"deg":220,"var_beg":190,"var_end":250},"clouds":{"all":40},"dt":1412776848,"id":2643743,"name":"London","cod":200});
-        }
+        var weather = {"coord":{"lon":-0.13,"lat":51.51},"sys":{"type":1,"id":5091,"message":0.0434,"country":"GB","sunrise":1412748812,"sunset":1412788938},"weather":[{"id":802,"main":"Clouds","description":"scattered clouds","icon":"03d"}],"base":"cmc stations","main":{"temp":290.12,"pressure":994,"humidity":63,"temp_min":289.15,"temp_max":291.15},"wind":{"speed":8.7,"deg":220,"var_beg":190,"var_end":250},"clouds":{"all":40},"dt":1412776848,"id":2643743,"name":"London","cod":200};
+        var responses = {
+            "https://api.openweathermap.org/data/2.5/weather?lang=en&q=london,england&APPID=12345": weather,
+            "https://api.openweathermap.org/data/2.5/weather?lang=en&lat=51.51&lon=-0.13&APPID=12345": weather,
+            "https://api.openweathermap.org/data/2.5/weather?lang=en&q=fail,fail&APPID=12345": {message:"Error: Not found city"}
+        };
+        sinon.stub(global, "fetch").callsFake(function(url) {
+            if (!Object.prototype.hasOwnProperty.call(responses, url)) {
+                return Promise.reject(new Error("Unexpected URL: " + url));
+            }
+            return Promise.resolve(new Response(JSON.stringify(responses[url])));
+        });
         helper.startServer(done);
     });
 
     afterEach(function(done) {
-        if (nock) {
-            nock.cleanAll();
-        }
+        global.fetch.restore();
         try {
             // TODO @Raminios => Ensure that each test is completely standalone and doesn't rely on execution order so that nock reset could be enabled
             helper.unload();
@@ -79,8 +72,22 @@ describe('weather nodes', function() {
     });
 
     describe('input node', function() {
-        if (nock) {
+        {
             var scope;
+            it('should fetch weather on input', function(done) {
+                helper.load(weatherNode,
+                    [{id:"weather", type:"openweathermap in", city:"london", country:"england", wires:[["output"]]},
+                        {id:"output", type:"helper"}],
+                    function() {
+                        var node = helper.getNode("weather");
+                        node.credentials = {apikey:"12345"};
+                        helper.getNode("output").on("input", function(msg) {
+                            weatherDataTest(msg.payload, msg.location, msg.time);
+                            done();
+                        });
+                        node.receive({});
+                    });
+            });
             // TO BE FIXED
             // it('should output the new data when a change is detected in its received data', function(done) {
             //     helper.load(weatherNode,
@@ -196,7 +203,7 @@ describe('weather nodes', function() {
                 });
         });
 
-        if (nock) {
+        {
 
             it('should fail if no APPID is supplied', function(done) {
                 helper.load(weatherNode,
@@ -376,6 +383,119 @@ describe('weather nodes', function() {
 
                         n1.send({});
                     });
+            });
+
+            it('should return forecast data', function(done) {
+                var forecast = {list:[{dt:123}], city:{name:"London", country:"GB", coord:{lat:51.51, lon:-0.13}}};
+                global.fetch.resolves(new Response(JSON.stringify(forecast)));
+                helper.load(weatherNode,
+                    [{id:"weather", type:"openweathermap", wtype:"forecast", city:"london", country:"england", wires:[["output"]]},
+                        {id:"output", type:"helper"}],
+                    function() {
+                        var node = helper.getNode("weather");
+                        node.credentials = {apikey:"12345"};
+                        helper.getNode("output").on("input", function(msg) {
+                            msg.payload.should.deepEqual(forecast.list);
+                            msg.location.should.deepEqual({city:"London", country:"GB", lat:51.51, lon:-0.13});
+                            global.fetch.firstCall.args[0].should.equal("https://api.openweathermap.org/data/2.5/forecast?lang=en&cnt=40&units=metric&q=london,england&APPID=12345");
+                            done();
+                        });
+                        node.receive({});
+                    });
+            });
+
+            it('should return One Call data', function(done) {
+                var forecast = {lat:51.51, lon:-0.13, current:{temp:12}, hourly:[], daily:[], minutely:[]};
+                global.fetch.resolves(new Response(JSON.stringify(forecast)));
+                helper.load(weatherNode,
+                    [{id:"weather", type:"openweathermap", wtype:"onecall", lat:"51.51", lon:"-0.13", wires:[["output"]]},
+                        {id:"output", type:"helper"}],
+                    function() {
+                        var node = helper.getNode("weather");
+                        node.credentials = {apikey:"12345"};
+                        helper.getNode("output").on("input", function(msg) {
+                            msg.payload.should.deepEqual({current:forecast.current, hourly:[], daily:[], minutely:[]});
+                            msg.location.should.deepEqual({lat:51.51, lon:-0.13});
+                            global.fetch.firstCall.args[0].should.equal("https://api.openweathermap.org/data/3.0/onecall?lang=en&lat=51.51&lon=-0.13&units=metric&APPID=12345");
+                            done();
+                        });
+                        node.receive({});
+                    });
+            });
+
+            it('should request forecasts by coordinates over HTTPS', function(done) {
+                global.fetch.resolves(new Response('{"list":[]}'));
+                helper.load(weatherNode,
+                    [{id:"weather", type:"openweathermap", wtype:"forecast", lat:"51.51", lon:"-0.13", wires:[["output"]]},
+                        {id:"output", type:"helper"}],
+                    function() {
+                        var node = helper.getNode("weather");
+                        node.credentials = {apikey:"12345"};
+                        helper.getNode("output").on("input", function(msg) {
+                            msg.payload.should.deepEqual([]);
+                            global.fetch.firstCall.args[0].should.equal("https://api.openweathermap.org/data/2.5/forecast?lang=en&cnt=40&units=metric&lat=51.51&lon=-0.13&APPID=12345");
+                            done();
+                        });
+                        node.receive({});
+                    });
+            });
+
+            it('should process a response from the built-in fetch API', function(done) {
+                var server = http.createServer(function(req, res) {
+                    res.writeHead(200, {"Content-Type":"application/json"});
+                    res.end(JSON.stringify({list:[{dt:123}]}));
+                });
+                server.listen(0, "127.0.0.1", function() {
+                    global.fetch.callsFake(function(url) {
+                        url.should.equal("https://api.openweathermap.org/data/2.5/forecast?lang=en&cnt=40&units=metric&q=london,england&APPID=12345");
+                        return realFetch("http://127.0.0.1:" + server.address().port);
+                    });
+                    helper.load(weatherNode,
+                        [{id:"weather", type:"openweathermap", wtype:"forecast", city:"london", country:"england", wires:[["output"]]},
+                            {id:"output", type:"helper"}],
+                        function() {
+                            var node = helper.getNode("weather");
+                            node.credentials = {apikey:"12345"};
+                            helper.getNode("output").on("input", function(msg) {
+                                msg.payload.should.deepEqual([{dt:123}]);
+                                server.close(done);
+                            });
+                            node.receive({});
+                        });
+                });
+            });
+
+            [
+                {name:"invalid API keys", response:new Response('{"cod":401,"message":"Invalid API key"}', {status:401}), error:"weather.error.invalid-key"},
+                {name:"API errors", response:new Response('{"cod":"429","message":"Too many requests"}', {status:429}), error:"429 Too many requests"},
+                {name:"unsuccessful HTTP responses with weather data", response:new Response('{"list":[]}', {status:500, statusText:"Server Error"}), error:"500 Server Error"},
+                {name:"invalid JSON", response:new Response("not JSON"), error:"weather.error.invalid-json"},
+                {name:"null JSON", response:new Response("null"), error:"weather.error.invalid-json"},
+                {name:"network failures", failure:new Error("network unavailable"), error:"network unavailable"},
+                {name:"response read failures", readFailure:true, error:"response unavailable"}
+            ].forEach(function(test) {
+                it('should report ' + test.name, function(done) {
+                    if (test.failure) {
+                        global.fetch.rejects(test.failure);
+                    } else if (test.readFailure) {
+                        global.fetch.resolves({text:function() { return Promise.reject(new Error("response unavailable")); }});
+                    } else {
+                        global.fetch.resolves(test.response);
+                    }
+                    helper.load(weatherNode,
+                        [{id:"weather", type:"openweathermap", city:"london", country:"england"}],
+                        function() {
+                            var node = helper.getNode("weather");
+                            node.credentials = {apikey:"12345"};
+                            node.error.restore();
+                            sinon.stub(node, "error").callsFake(function(err, msg) {
+                                (err.message || err).should.equal(test.error);
+                                msg.should.have.property("_msgid");
+                                done();
+                            });
+                            node.receive({});
+                        });
+                });
             });
         }
     });

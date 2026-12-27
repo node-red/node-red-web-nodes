@@ -2,8 +2,8 @@
     "name": "node-red-node-openweathermap",
     "version": "1.0.1",
     "description": "A Node-RED node that gets the weather report from openweathermap",
-    "dependencies": {
-        "request": "~2.88.2"
+    "engines": {
+        "node": ">=22.13.0"
     },
     "repository": {
         "type": "git",

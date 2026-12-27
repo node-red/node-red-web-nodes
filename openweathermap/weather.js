@@ -16,8 +16,6 @@
 
 module.exports = function(RED) {
     "use strict";
-    var request = require("request");
-
     function assignmentFunction(node, msg, lat, lon, city, country, language, callback) {
         if (country && city) {
             node.country = country;
@@ -51,15 +49,15 @@ module.exports = function(RED) {
             //If there is a value missing, the URL is not initialised.
             if (node.wtype === "forecast") {
                 if (node.lat && node.lon) {
-                    url = "http://api.openweathermap.org/data/2.5/forecast?lang=" + node.language + "&cnt=40&units=metric&lat=" + node.lat + "&lon=" + node.lon + "&APPID=" + node.credentials.apikey;
+                    url = "https://api.openweathermap.org/data/2.5/forecast?lang=" + node.language + "&cnt=40&units=metric&lat=" + node.lat + "&lon=" + node.lon + "&APPID=" + node.credentials.apikey;
                 } else if (node.city && node.country) {
-                    url = "http://api.openweathermap.org/data/2.5/forecast?lang=" + node.language + "&cnt=40&units=metric&q=" + node.city + "," + node.country + "&APPID=" + node.credentials.apikey;
+                    url = "https://api.openweathermap.org/data/2.5/forecast?lang=" + node.language + "&cnt=40&units=metric&q=" + node.city + "," + node.country + "&APPID=" + node.credentials.apikey;
                 }
             } else if (node.wtype === "current") {
                 if (node.lat && node.lon) {
-                    url = "http://api.openweathermap.org/data/2.5/weather?lang=" + node.language + "&lat=" + node.lat + "&lon=" + node.lon + "&APPID=" + node.credentials.apikey;
+                    url = "https://api.openweathermap.org/data/2.5/weather?lang=" + node.language + "&lat=" + node.lat + "&lon=" + node.lon + "&APPID=" + node.credentials.apikey;
                 } else if (node.city && node.country) {
-                    url = "http://api.openweathermap.org/data/2.5/weather?lang=" + node.language + "&q=" + node.city + "," + node.country + "&APPID=" + node.credentials.apikey;
+                    url = "https://api.openweathermap.org/data/2.5/weather?lang=" + node.language + "&q=" + node.city + "," + node.country + "&APPID=" + node.credentials.apikey;
                 }
             } else if (node.wtype === "onecall") {
                 if (node.lat && node.lon) {
@@ -71,12 +69,15 @@ module.exports = function(RED) {
             //and a node.error is reported.
             if (url) {
                 node.status({fill:"blue",shape:"dot",text:"weather.status.requesting"});
-                request.get(url, function(error, result, data) {
-                    if (error) {
-                        callback(error);
-                        return;
-                    }
-                    var weather = data;
+                var responseStatus;
+                var responseStatusText;
+                var responseOk;
+                fetch(url).then(function(response) {
+                    responseStatus = response.status;
+                    responseStatusText = response.statusText;
+                    responseOk = response.ok;
+                    return response.text();
+                }).then(function(weather) {
                     var jsun;
                     if (weather.indexOf("Invalid API key") > -1) {
                         callback(RED._("weather.error.invalid-key"));
@@ -89,6 +90,14 @@ module.exports = function(RED) {
                         return;
                     }
                     if (jsun) {
+                        if (!responseOk) {
+                            if (jsun.message === "Error: Not found city") {
+                                callback(RED._("weather.error.invalid-city_country"));
+                            } else {
+                                callback((jsun.cod || responseStatus) + " " + (jsun.message || responseStatusText));
+                            }
+                            return;
+                        }
                         msg.data = jsun;
                         if (jsun.hasOwnProperty("weather") && jsun.hasOwnProperty("main")) {
                             msg.payload.id = jsun.weather[0].id;
@@ -152,7 +161,11 @@ module.exports = function(RED) {
                                 return;
                             }
                         }
+                    } else {
+                        callback(RED._("weather.error.invalid-json"));
                     }
+                }, function(error) {
+                    callback(error);
                 });
                 node.status({});
             } else {
