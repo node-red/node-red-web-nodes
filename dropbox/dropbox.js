@@ -18,7 +18,7 @@ module.exports = function(RED) {
     "use strict";
     var { Dropbox } = require("dropbox");
     var fs = require("fs");
-    var minimatch = require("minimatch");
+    var { minimatch } = require("minimatch");
     var isUtf8 = require('is-utf8');
     var fspath = require("path");
 
@@ -58,6 +58,9 @@ module.exports = function(RED) {
 
         var dropbox = dropboxConfig.dropbox;
         var currentFiles = {};
+        var describeError = function(err) {
+            return err.error ? JSON.stringify(err.error) : err.toString();
+        };
         var initialized = false;
         var longPollTimeout;
         var closing = false;
@@ -69,7 +72,14 @@ module.exports = function(RED) {
                 node.trace("get cursor");
             }
             node.status({fill:"blue",shape:"dot",text:"dropbox.status.initializing"});
-            return dropbox.filesListFolder({path: '',recursive:true}).then(function(response) { return response.result.cursor })
+            return dropbox.filesListFolder({path: '',recursive:true}).then(function(response) {
+                // remember what is already there, so that later edits are reported as changes
+                currentFiles = {};
+                response.result.entries.forEach(function(entry) {
+                    currentFiles[entry.path_display] = entry.server_modified;
+                });
+                return response.result.cursor;
+            })
         }
         node.drainCursor = function(cursor, emit) {
             if (closing) {
@@ -105,7 +115,7 @@ module.exports = function(RED) {
                     }
                     currentFiles[entry.path_display] = entry.server_modified;
                 });
-                if (response.has_more) {
+                if (response.result.has_more) {
                     return node.drainCursor(response.result.cursor,emit);
                 } else {
                     node.status({});
@@ -132,30 +142,30 @@ module.exports = function(RED) {
                     return;
                 }
                 if (response.result.changes) {
-                    node.drainCursor(cursor,true).then(function(c) {
+                    // returned, so that the catch below handles any failure
+                    return node.drainCursor(cursor,true).then(function(c) {
                         if (closing) {
                             return;
                         }
-                        node.poll(c,response.backoff);
+                        node.poll(c,response.result.backoff);
                     })
                 } else {
-                    node.poll(cursor,response.backoff);
+                    node.poll(cursor,response.result.backoff);
                 }
             }).catch(function(err) {
-                var errorMessage;
-                if (err.error) {
-                    errorMessage = err.error;
-                } else {
-                    errorMessage = err.toString();
+                if (closing) {
+                    return;
                 }
                 if (node.trace) {
-                    node.trace("Error polling:"+errorMessage);
+                    node.trace("Error polling:"+describeError(err));
                 }
-                if (err.error[".tag"] === 'reset') {
-                    startPolling();
+                // err.error is the body of Dropbox's reply, and is missing for a network failure
+                var reason = err.error && err.error.error;
+                if (reason && reason[".tag"] === 'reset') {
+                    node.startPolling();
                 } else {
                     longPollTimeout = setTimeout(function() {
-                        node.poll(cursor,backoff);
+                        node.poll(cursor);
                     },15000);
                 }
             })
@@ -172,14 +182,8 @@ module.exports = function(RED) {
                 .then(node.drainCursor)
                 .then(node.poll)
                 .catch(function(err) {
-                    var errorMessage;
-                    if (err.error) {
-                        errorMessage = err.error;
-                    } else {
-                        errorMessage = err.toString();
-                    }
                     if (node.trace) {
-                        node.trace("Error polling:"+errorMessage);
+                        node.trace("Error polling:"+describeError(err));
                     }
                     node.status({fill:"red",shape:"ring",text:"dropbox.status.failed"});
                     longPollTimeout = setTimeout(function() {
@@ -217,7 +221,7 @@ module.exports = function(RED) {
         var dropbox = dropboxConfig.dropbox;
 
         node.on("input", function(msg) {
-            var filename = this.filename || msg.filename;
+            var filename = this.filename || msg.filename || "";
             if (filename === "") {
                 node.error(RED._("dropbox.error.no-filename"),msg);
                 return;
@@ -236,7 +240,7 @@ module.exports = function(RED) {
                 if (!isUtf8(dataBuffer)) {
                     msg.payload = dataBuffer;
                 } else {
-                    msg.payload = data;
+                    msg.payload = dataBuffer.toString();
                 }
                 node.status({});
                 node.send(msg);

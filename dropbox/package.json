@@ -1,11 +1,11 @@
 {
     "name": "node-red-node-dropbox",
-    "version": "2.1.1",
+    "version": "2.2.0",
     "description": "Node-RED nodes to watch and download files from Dropbox",
     "dependencies": {
         "dropbox": "^10.32.0",
         "is-utf8": "^0.2.1",
-        "minimatch": "^3.1.2"
+        "minimatch": "^9.0.9"
     },
     "repository": {
         "type": "git",
