@@ -23,28 +23,21 @@ your Node-RED user directory - this is usually `~/.node-red`
 The install name is node-red-node-*(the name in braces)*. For example
 
         cd ~/.node-red
-        npm install node-red-node-weather-underground
+        npm install node-red-node-openweathermap
 
  - Amazon S3 (aws)
  - Box (box)
- - Delicious (delicious)
  - Dropbox (dropbox)
- - FitBit (fitbit)
- - Flickr (flicker)
- - Forecast.io (forecastio)
- - FourSquare/Swarm (foursquare)
  - Google Calendar (google)
  - Google Directions (google)
  - Google Geocoding (google)
  - Google Places (google)
- - Google Plus (google)
- - Instagram (instagram)
- - Jawbone (jawboneup)
  - OpenWeatherMap (openweathermap)
  - Pinboard (pinboard)
  - Strava (strava)
- - Transport for London (tfl)
- - Weather Underground (weather-underground)
+
+Archived nodes are no longer maintained or supported. Their source is available
+in [commit 0a77ee9](https://github.com/node-red/node-red-web-nodes/tree/0a77ee952cc6bd1cef6661b4c4ae8b0c0b6aee05).
 
 
 ### Running Tests

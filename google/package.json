@@ -13,10 +13,9 @@
         "url":"https://github.com/node-red/node-red-web-nodes/tree/master/google"
     },
     "license": "Apache-2.0",
-    "keywords": [ "node-red", "google", "calendar", "directions", "places", "geocoding", "google plus" ],
+    "keywords": [ "node-red", "google", "calendar", "directions", "places", "geocoding" ],
     "node-red"      : {
         "nodes"     : {
-            "google plus": "plus.js",
             "google places": "places.js",
             "google-api-config": "google.js",
             "google geocoding": "geocoding.js",
