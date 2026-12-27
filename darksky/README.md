@@ -1,3 +1,5 @@
+> **Archived:** No longer maintained or supported. Historical source: [darksky at 0a77ee9](https://github.com/node-red/node-red-web-nodes/tree/0a77ee952cc6bd1cef6661b4c4ae8b0c0b6aee05/darksky).
+
 node-red-node-darksky
 =====================
 

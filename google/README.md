@@ -1,3 +1,5 @@
+> **Google Plus archived:** The Google Plus node is no longer maintained or supported. Historical source: [Google Plus at 0a77ee9](https://github.com/node-red/node-red-web-nodes/blob/0a77ee952cc6bd1cef6661b4c4ae8b0c0b6aee05/google/plus.js). The rest of the Google package is not archived.
+
 node-red-node-google
 ====================
 
