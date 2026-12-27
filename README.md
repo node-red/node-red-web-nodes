@@ -32,11 +32,11 @@ The install name is node-red-node-*(the name in braces)*. For example
  - Google Geocoding (google)
  - Google Places (google)
  - OpenWeatherMap (openweathermap)
- - Pinboard (pinboard)
 
 Archived nodes are no longer maintained or supported. Their source is available
 in [commit 0a77ee9](https://github.com/node-red/node-red-web-nodes/tree/0a77ee952cc6bd1cef6661b4c4ae8b0c0b6aee05)
-and, for Box and Strava, [commit 7d4662f](https://github.com/node-red/node-red-web-nodes/tree/7d4662fa3ee9b0e5d277ecf3b466bc66a36203d2).
+for Box and Strava, [commit 7d4662f](https://github.com/node-red/node-red-web-nodes/tree/7d4662fa3ee9b0e5d277ecf3b466bc66a36203d2),
+and for Pinboard, [commit 08902c1](https://github.com/node-red/node-red-web-nodes/tree/08902c1eb249c2b22779af188ee64cdf247289a2/pinboard).
 
 
 ### Running Tests
