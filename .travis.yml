@@ -1,20 +1,7 @@
-sudo: false
 language: node_js
-matrix:
-  allow_failures:
-    - node_js: 16
-  include:
-    - node_js: 16
-    - node_js: 14
-    - node_js: 12
-    - node_js: 10
-before_install:
-  - npm i -g npm
-before_script:
-  # Remove the './node_modules/.bin:' entry, see https://github.com/travis-ci/travis-ci/issues/8813
-  - export PATH=`echo ${PATH} | sed -re 's,(^|:)(./)?node_modules/.bin($|:),\1,'`
-  - npm install -g nyc grunt-cli coveralls
-  - npm install node-red
+node_js:
+  - 26
+  - 24
+  - 22
 script:
-  # - istanbul cover grunt --report lcovonly && istanbul report text && ( cat coverage/lcov.info | $(npm get prefix)/bin/coveralls || true ) && rm -rf coverage
-  - nyc grunt && nyc report --reporter=text-lcov | coveralls
+  - npm test
