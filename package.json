@@ -19,8 +19,7 @@
         "dropbox",
         "aws",
         "s3",
-        "google",
-        "strava"
+        "google"
     ],
     "devDependencies": {
         "aws-sdk": "^2.1693.0",

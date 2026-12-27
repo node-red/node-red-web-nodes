@@ -26,7 +26,6 @@ The install name is node-red-node-*(the name in braces)*. For example
         npm install node-red-node-openweathermap
 
  - Amazon S3 (aws)
- - Box (box)
  - Dropbox (dropbox)
  - Google Calendar (google)
  - Google Directions (google)
@@ -34,10 +33,10 @@ The install name is node-red-node-*(the name in braces)*. For example
  - Google Places (google)
  - OpenWeatherMap (openweathermap)
  - Pinboard (pinboard)
- - Strava (strava)
 
 Archived nodes are no longer maintained or supported. Their source is available
-in [commit 0a77ee9](https://github.com/node-red/node-red-web-nodes/tree/0a77ee952cc6bd1cef6661b4c4ae8b0c0b6aee05).
+in [commit 0a77ee9](https://github.com/node-red/node-red-web-nodes/tree/0a77ee952cc6bd1cef6661b4c4ae8b0c0b6aee05)
+and, for Box and Strava, [commit 7d4662f](https://github.com/node-red/node-red-web-nodes/tree/7d4662fa3ee9b0e5d277ecf3b466bc66a36203d2).
 
 
 ### Running Tests
