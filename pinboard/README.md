@@ -1,3 +1,5 @@
+> **Archived:** No longer maintained or supported. Historical source: [pinboard at 08902c1](https://github.com/node-red/node-red-web-nodes/tree/08902c1eb249c2b22779af188ee64cdf247289a2/pinboard).
+
 node-red-node-pinboard
 ======================
 
