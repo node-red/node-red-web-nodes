@@ -1,3 +1,5 @@
+> **Archived:** No longer maintained or supported. Historical source: [box at 7d4662f](https://github.com/node-red/node-red-web-nodes/tree/7d4662fa3ee9b0e5d277ecf3b466bc66a36203d2/box).
+
 node-red-node-box
 =================
 
