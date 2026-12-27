@@ -15,7 +15,6 @@
         "node-red-web",
         "nodes",
         "flow",
-        "pinboard",
         "dropbox",
         "aws",
         "s3",
