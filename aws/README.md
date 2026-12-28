@@ -6,6 +6,9 @@ and receive files from an Amazon S3 bucket.
 
 Requires Node.js 22.13.0 or later.
 
+**NOTE**: these nodes use the NO LONGER SUPPORTED AWS v2 api ... 
+All production use should use the v3 API which these nodes DO NOT offer.
+
 Install
 -------
 

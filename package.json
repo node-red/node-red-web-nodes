@@ -1,6 +1,6 @@
 {
     "name": "node-red-node-web-nodes",
-    "version": "0.5.0",
+    "version": "0.6.0",
     "description": "A collection of Node-RED nodes for popular web services.",
     "homepage": "http://nodered.org",
     "license": "Apache-2.0",
@@ -22,23 +22,22 @@
         "google"
     ],
     "devDependencies": {
-        "@stylistic/eslint-plugin": "6.1.1",
+        "@stylistic/eslint-plugin": "~6.1.1",
         "aws-sdk": "^2.1693.0",
         "backoff": "^2.5.0",
         "clone": "^2.1.2",
         "dropbox": "^10.66.0",
-        "eslint": "10.17.0",
-        "eslint-plugin-html": "8.2.1",
-        "globals": "17.15.1",
+        "eslint": "~10.17.0",
+        "eslint-plugin-html": "~8.2.1",
+        "globals": "~17.15.1",
         "is-utf8": "^0.2.1",
         "minimatch": "^11.0.28",
-        "mocha": "^11.7.0",
+        "mocha": "^12.0.3",
         "nock": "^14.0.0",
         "node-red": "^5.0.12",
-        "node-red-node-test-helper": "~0.3.6",
+        "node-red-node-test-helper": "^0.3.6",
         "should": "^13.2.3",
-        "sinon": "~8.0.4",
-        "supertest": "^4.0.2"
+        "sinon": "^22.1.0"
     },
     "engines": {
         "node": ">=22.13.0"
