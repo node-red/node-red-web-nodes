@@ -16,7 +16,7 @@
 
 module.exports = function(RED) {
     "use strict";
-    var request = require('request');
+    var request = require('./http');
     
     function GooglePlacesQueryNode(n) {
         RED.nodes.createNode(this,n);

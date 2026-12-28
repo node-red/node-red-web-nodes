@@ -16,7 +16,7 @@
 
 module.exports = function(RED) {
     "use strict";
-    var request = require('request');
+    var request = require('./http');
     var crypto = require("crypto");
     var url = require('url');
     var backoff = require('backoff');

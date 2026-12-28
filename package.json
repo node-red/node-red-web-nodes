@@ -33,10 +33,9 @@
         "is-utf8": "^0.2.1",
         "minimatch": "^11.0.28",
         "mocha": "^11.7.0",
-        "nock": "^11.9.1",
+        "nock": "^14.0.0",
         "node-red": "^5.0.12",
         "node-red-node-test-helper": "~0.3.6",
-        "request": "^2.88.2",
         "should": "^13.2.3",
         "sinon": "~8.0.4",
         "supertest": "^4.0.2"
