@@ -142,11 +142,11 @@ module.exports = function(RED) {
                             }
                             msg.title = RED._("weather.message.forecast");
                             callback();
-                        } else if(jsun.hasOwnProperty("current") && jsun.hasOwnProperty("hourly") && jsun.hasOwnProperty("daily")) {
+                        } else if (jsun.hasOwnProperty("current") && jsun.hasOwnProperty("hourly") && jsun.hasOwnProperty("daily")) {
                             msg.payload.current = jsun.current;
                             msg.payload.hourly = jsun.hourly;
                             msg.payload.daily = jsun.daily;
-                            if(jsun.hasOwnProperty('minutely')) {
+                            if (jsun.hasOwnProperty('minutely')) {
                                 msg.payload.minutely = jsun.minutely;
                             }
                             msg.location.lat = jsun.lat;

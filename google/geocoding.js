@@ -17,12 +17,12 @@
 module.exports = function(RED) {
     "use strict";
     var request = require('./http');
-    
+
     function Geocode(n) {
         RED.nodes.createNode(this,n);
         var node = this;
         this.googleAPI = RED.nodes.getNode(n.googleAPI);
-        
+
         var geocodeBy = n.geocodeBy;
         var nodeAddress = n.address;
         var nodeLon = n.lon;
@@ -35,35 +35,35 @@ module.exports = function(RED) {
         this.on('input', function(msg) {
             var key, address, lat, lon, bounds, language, region, components;
             var queryParams = {};
-            if(this.googleAPI && this.googleAPI.credentials && this.googleAPI.credentials.key){
+            if (this.googleAPI && this.googleAPI.credentials && this.googleAPI.credentials.key) {
                 key = this.googleAPI.credentials.key;
-            } else{
+            } else {
                 key = msg.key;
             }
-            if(nodeAddress){
+            if (nodeAddress) {
                 address = nodeAddress;
-            } else if(msg.location && msg.location.address){
+            } else if (msg.location && msg.location.address) {
                 address = msg.location.address;
             }
-            if(nodeLat || nodeLat === 0){
+            if (nodeLat || nodeLat === 0) {
                 lat = nodeLat;
-            } else if(msg.location && msg.location.hasOwnProperty('lat')){
+            } else if (msg.location && msg.location.hasOwnProperty('lat')) {
                 lat = msg.location.lat;
             }
-            if(nodeLon || nodeLon === 0){
+            if (nodeLon || nodeLon === 0) {
                 lon = nodeLon;
-            } else if(msg.location && msg.location.hasOwnProperty('lon')){
+            } else if (msg.location && msg.location.hasOwnProperty('lon')) {
                 lon = msg.location.lon;
             }
             bounds = nodeBounds || msg.bounds;
             language = nodeLanguage || msg.language;
             region = nodeRegion || msg.region;
             components = nodeComponents || msg.components;
-            
+
             var url = 'https://maps.googleapis.com/maps/api/geocode/json';
-            
-            if(geocodeBy === 'coordinates'){
-                if((!lat && lat!==0) || (!lon && lon!==0)){        //Throw error if lat/lon (required) is missing
+
+            if (geocodeBy === 'coordinates') {
+                if ((!lat && lat!==0) || (!lon && lon!==0)) {        //Throw error if lat/lon (required) is missing
                     delete msg.payload;
                     msg.error = {
                         code: 400,
@@ -73,11 +73,11 @@ module.exports = function(RED) {
                     node.error(msg.error, msg);
                     return;
                 }
-                
+
                 queryParams.latlng = lat + ',' + lon;
-            } else{
-              //Check for address
-                if(!address){        //Throw error if address (required) is missing
+            } else {
+                //Check for address
+                if (!address) {        //Throw error if address (required) is missing
                     delete msg.payload;
                     msg.error = {
                         code: 400,
@@ -87,37 +87,37 @@ module.exports = function(RED) {
                     node.error(msg.error, msg);
                     return;
                 }
-        
-                queryParams.address = address;
-                
-            }
-            
 
-            if(key){
+                queryParams.address = address;
+
+            }
+
+
+            if (key) {
                 queryParams.key = key;
             }
-            if(bounds){
+            if (bounds) {
                 queryParams.bounds = bounds;
             }
-            if(language){
+            if (language) {
                 queryParams.language = language;
             }
-            if(region){
+            if (region) {
                 queryParams.region = region;
             }
-            if(components){
+            if (components) {
                 queryParams.components = components;
             }
-            
+
             //clear payload
             msg.payload = {};
-            
+
             request.get({
                 url: url,
                 qs: queryParams,
                 method: "GET"
-            }, function(err, resp, body){
-                if(err){
+            }, function(err, resp, body) {
+                if (err) {
                     console.error(err);
                     msg.error = {
                         code: 500,
@@ -126,14 +126,14 @@ module.exports = function(RED) {
                     };
                     node.error(msg.error, msg);
                     return;
-                } else{
+                } else {
                     body = JSON.parse(body);
-                    if(body.status !== "OK"){
+                    if (body.status !== "OK") {
                         msg.error = {
                             status: body.status,
                             message: body.error_message
                         };
-                        switch(body.status){
+                        switch (body.status) {
                             case 'ZERO_RESULTS':
                                 msg.error.code = 200;
                                 break;
@@ -149,19 +149,19 @@ module.exports = function(RED) {
                             default:
                                 msg.error.code = 500;
                         }
-                        if(msg.error.code !== 200){
+                        if (msg.error.code !== 200) {
                             node.error(msg.error, msg);
                             return;
                         }
-                    } else{
-                        if(geocodeBy === 'coordinates'){
+                    } else {
+                        if (geocodeBy === 'coordinates') {
                             msg.location = {
                                 address: body.results[0].formatted_address,
                                 description: body.results[0].formatted_address
                             };
                             msg.title = msg.description = msg.location.address;
                             msg.payload = msg.location;
-                        } else{
+                        } else {
                             msg.location = {
                                 lat: body.results[0].geometry.location.lat,
                                 lon: body.results[0].geometry.location.lng,
@@ -178,8 +178,8 @@ module.exports = function(RED) {
                 node.send(msg);
             });
         });
-        
-        function throwNodeError(err, msg){
+
+        function throwNodeError(err, msg) {
             node.status({fill:"red",shape:"ring",text:"geocoding.status.failed"});
             msg.error = err;
             node.error(err, msg);

@@ -67,11 +67,11 @@
             if (pathname.slice(-1) != "/") {
                 pathname += "/";
             }
-            
+
             var privateIPRegex = /(^10\.)|(^172\.1[6-9]\.)|(^172\.2[0-9]\.)|(^172\.3[0-1]\.)|(^192\.168\.)/;
             var callback;
             var tip;
-            if(privateIPRegex.test(location.hostname)) { // if private IP has been detected
+            if (privateIPRegex.test(location.hostname)) { // if private IP has been detected
                 var dummyDomain = "node-red.example.com";
                 var actualIP = location.hostname;
                 callback = location.protocol + "//" +
@@ -114,7 +114,7 @@
                         window.googleConfigNodeIntervalId = window.setTimeout(pollGoogleCredentials,2000);
                     }
                 });
-             }
+            }
 
             updateGoogleAuthButton();
 

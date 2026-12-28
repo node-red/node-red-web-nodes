@@ -33,7 +33,7 @@ describe('google nodes', function() {
 
     describe("google credentials", function() {
         if (!nock) {
-        	return;
+            return;
         }
         it("should complete oauth dance", function(done) {
             helper.load(googleNode, [
@@ -61,7 +61,7 @@ describe('google nodes', function() {
                     .expect('Location', /https:\/\/accounts\.google\.com\/o\/oauth2\/auth\?response_type=code&client_id=CLIENT&state=([^&]*)&access_type=offline&approval_prompt=force&scope=profile%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.profile&redirect_uri=http%3A%2F%2Flocalhost%3A1880%2Fgoogle-credentials%2Fauth%2Fcallback/)
                     .end(function(err, res) {
                         if (err) {
-                        	return done(err);
+                            return done(err);
                         }
                         var location = url.parse(res.headers.location, true);
                         var state = location.query.state;
@@ -70,7 +70,7 @@ describe('google nodes', function() {
                             .expect(200)
                             .end(function(err, res) {
                                 if (err) {
-                                	return done(err);
+                                    return done(err);
                                 }
                                 helper.credentials.get("google-config")
                                     .should.have.property('displayName','Foo Bar');

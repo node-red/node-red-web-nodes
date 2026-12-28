@@ -141,11 +141,11 @@
         outputs:1,
         icon: "logo_maps.png",
         label: function() {
-            if(this.reqType === 'placesNearby') {
+            if (this.reqType === 'placesNearby') {
                 return this.name || this._("places.label.nearbysearch");
-            } else if(this.reqType === 'placesText') {
+            } else if (this.reqType === 'placesText') {
                 return this.name || this._("places.label.textsearch");
-            } else if(this.reqType === 'placesDetails') {
+            } else if (this.reqType === 'placesDetails') {
                 return this.name || this._("places.label.detailssearch");
             } else {
                 return this.name || this._("places.label.places");

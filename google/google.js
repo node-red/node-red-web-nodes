@@ -168,7 +168,7 @@ module.exports = function(RED) {
         exponentialBackoff.emit('ready');
     };
 
-    RED.httpAdmin.get('/google-credentials/auth', function(req, res){
+    RED.httpAdmin.get('/google-credentials/auth', function(req, res) {
         if (!req.query.clientId || !req.query.clientSecret ||
             !req.query.id || !req.query.callback) {
             res.send(400);
