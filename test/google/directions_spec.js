@@ -6117,4 +6117,37 @@ describe('google directions', function () {
         });
     });
 
+    it("should copy the msg, keeping the same req and res", function (done) {
+        helper.load([googleNode, directionsNode], [
+            {id:"directions", type:"google directions", wires:[["output"]]},
+            {id:"output", type:"helper"}
+        ], function () {
+            nock('https://maps.googleapis.com:443')
+                .get('/maps/api/directions/json?origin=Toronto&destination=Montreal')
+                .reply(200, {status:"ZERO_RESULTS"});
+            // for example, a msg from an HTTP In node
+            var req = {url:"/route"};
+            var res = {send: function() {}};
+            var input = {origin:"Toronto", destination:"Montreal", req:req, res:res,
+                nested:{list:[1, 2]}, map:new Map([["a", 1]])};
+
+            helper.getNode("output").on("input", function (msg) {
+                try {
+                    msg.should.not.equal(input);
+                    msg.req.should.equal(req);
+                    msg.res.should.equal(res);
+                    input.req.should.equal(req);
+                    input.res.should.equal(res);
+                    msg.nested.should.eql({list:[1, 2]});
+                    msg.nested.should.not.equal(input.nested);
+                    msg.nested.list.should.not.equal(input.nested.list);
+                    msg.map.get("a").should.equal(1);
+                    msg.map.should.not.equal(input.map);
+                    done();
+                }
+                catch (err) { done(err); }
+            });
+            helper.getNode("directions").receive(input);
+        });
+    });
 });

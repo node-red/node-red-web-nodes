@@ -6,8 +6,7 @@
         "node": ">=22.21.0"
     },
     "dependencies"  : {
-        "clone": "^0.1.11",
-        "minimatch": "^3.0.4",
+        "clone": "^2.1.2",
         "backoff":"^2.5.0"
       },
     "repository" : {
