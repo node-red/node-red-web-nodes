@@ -9,7 +9,8 @@
         "url": "https://github.com/node-red/node-red-web-nodes.git"
     },
     "scripts": {
-        "test": "grunt"
+        "test": "npm run lint && mocha",
+        "lint": "eslint ."
     },
     "keywords": [
         "node-red-web",
@@ -21,15 +22,14 @@
         "google"
     ],
     "devDependencies": {
+        "@stylistic/eslint-plugin": "6.1.1",
         "aws-sdk": "^2.1693.0",
         "backoff": "^2.5.0",
         "clone": "^2.1.2",
         "dropbox": "^10.66.0",
-        "grunt": "^1.6.3",
-        "grunt-cli": "^1.4.3",
-        "grunt-contrib-jshint": "^2.1.0",
-        "grunt-lint-inline": "^1.0.0",
-        "grunt-simple-mocha": "^0.4.1",
+        "eslint": "10.17.0",
+        "eslint-plugin-html": "8.2.1",
+        "globals": "17.15.1",
         "is-utf8": "^0.2.1",
         "minimatch": "^11.0.28",
         "mocha": "^11.7.0",
@@ -39,11 +39,6 @@
         "should": "^13.2.3",
         "sinon": "~8.0.4",
         "supertest": "^4.0.2"
-    },
-    "overrides": {
-        "grunt-lint-inline": {
-            "grunt-contrib-jshint": "$grunt-contrib-jshint"
-        }
     },
     "engines": {
         "node": ">=22.13.0"
