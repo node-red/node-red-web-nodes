@@ -6,7 +6,22 @@ node-red-node-google
 <a href="http://nodered.org" target="_new">Node-RED</a> nodes to access various
 Google services, including calendar, directions, geocoding and places.
 
-Requires Node.js 22.13.0 or later.
+Requires Node.js 22.21.0 or later.
+
+Using a proxy
+-------------
+
+From version 0.3.0, these nodes use the `fetch` built into Node.js. Unlike earlier
+versions, they do not use the `HTTP_PROXY` and `HTTPS_PROXY` environment variables
+by default.
+
+If Node-RED reaches the internet through a proxy, also set `NODE_USE_ENV_PROXY=1`
+in the environment before starting Node-RED, for example:
+
+        NODE_USE_ENV_PROXY=1 HTTPS_PROXY=http://proxy.example.com:8080 node-red
+
+This works on Node.js 22.x and on 24 or later, but not on Node.js 23. The
+setting applies to the whole of Node-RED, not just these nodes.
 
 Install
 -------
@@ -94,6 +109,8 @@ Usage
   <li><b>sendNotifications</b> - a boolean to determine if notifications should be sent to attendees (optional, defaults to false)</li>
 </ul>
 </p>
+<p><b>Note:</b> before version 0.3.0, <code>sendNotifications</code> had no effect. It now works, so
+a flow that already sets it to true will start to email attendees.</p>
 
 
 ### Directions

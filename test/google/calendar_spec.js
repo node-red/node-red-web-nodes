@@ -788,5 +788,47 @@ describe('google calendar nodes', function() {
                 });
             });
         });
+
+        [
+            {name:"quickAdd", path:"quickAdd", payload:"11:00 coffee", notify:true},
+            {name:"insert", path:"", payload:{summary:"coffee"}, notify:true},
+            {name:"quickAdd", path:"quickAdd", payload:"11:00 coffee", notify:false},
+            {name:"insert", path:"", payload:{summary:"coffee"}, notify:false}
+        ].forEach(function(test) {
+            it((test.notify ? 'asks Google to notify attendees' : 'does not ask for notifications') +
+                    ' with ' + test.name, function(done) {
+                var requested;
+                nock('https://www.googleapis.com:443')
+                    .get('/calendar/v3/users/me/calendarList')
+                    .reply(200, {items:[{id:"bob", summary:"Bob", primary:true}]})
+                    .post(function(uri) { requested = uri; return true; })
+                    .reply(200, {});
+                helper.load([googleNode, calendarNode], [
+                    {id:"google-config", type:"google-credentials"},
+                    {id:"calendar", type:"google calendar out", google:"google-config"}
+                ], {
+                    "google-config": {accessToken:"access", expireTime:1000+(new Date().getTime()/1000)}
+                }, function() {
+                    var calendar = helper.getNode("calendar");
+                    var onFunction = calendar.on;
+                    var onStub = sinon.stub(calendar, 'on').callsFake(function() {
+                        var res = onFunction.apply(calendar, arguments);
+                        onStub.restore();
+                        calendar.status.restore();
+                        sinon.stub(calendar, 'status').callsFake(function(status) {
+                            if (Object.keys(status).length === 0) {
+                                var expected = '/calendar/v3/calendars/bob/events' +
+                                    (test.path ? '/' + test.path : '') +
+                                    (test.notify ? '?sendUpdates=all' : '');
+                                calendar.status.restore();
+                                done(requested === expected ? undefined : new Error("requested " + requested));
+                            }
+                        });
+                        calendar.emit('input', {payload:test.payload, sendNotifications:test.notify});
+                        return res;
+                    });
+                });
+            });
+        });
     });
 });

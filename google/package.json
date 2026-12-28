@@ -3,7 +3,7 @@
     "version"       : "0.3.0",
     "description"   : "A set of Node-RED nodes to access various Google services",
     "engines"       : {
-        "node": ">=22.13.0"
+        "node": ">=22.21.0"
     },
     "dependencies"  : {
         "clone": "^0.1.11",

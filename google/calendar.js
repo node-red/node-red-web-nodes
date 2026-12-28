@@ -603,8 +603,8 @@ module.exports = function(RED) {
                     };
                 }
                 if (node.sendNotifications || msg.sendNotifications) {
-                    request.query = {
-                        sendNotifications: true
+                    request.qs = {
+                        sendUpdates: 'all'
                     };
                 }
                 node.google.request(request, function(err, data) {
