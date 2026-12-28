@@ -3,7 +3,7 @@ node-red-web-nodes
 
 A collection of [node-red](http://nodered.org) nodes aimed at web services.
 
-**NOTE**: Many of these have now been archived due to being apis being superceded, un-maintained, or ceasing to exist.
+**NOTE**: Many of these have now been archived due to their apis being superceded, un-maintained, or ceasing to exist.
 They are offered as-is, with no planned enhancements, unless someone offers to help maintain and/or update.
 
 Now requires Node.js 22.13.0 or later.
