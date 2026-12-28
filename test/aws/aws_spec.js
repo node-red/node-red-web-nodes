@@ -461,8 +461,8 @@ describe('aws nodes', function() {
         });
 
         it("uploads to msg.bucket when the node has no bucket", async function() {
-            var scope = nock("https://fromMsg.s3.eu-west-1.amazonaws.com").put("/f", "x").reply(200);
-            var errors = await send({bucket:"fromMsg", filename:"f", payload:"x"}, {type:"amazon s3 out"});
+            var scope = nock("https://frommsg.s3.eu-west-1.amazonaws.com").put("/f", "x").reply(200);
+            var errors = await send({bucket:"frommsg", filename:"f", payload:"x"}, {type:"amazon s3 out"});
             errors.should.eql([]);
             scope.isDone().should.be.true();
         });
