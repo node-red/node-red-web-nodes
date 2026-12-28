@@ -514,7 +514,8 @@ module.exports = function(RED) {
             msg = {};
         }
         delete msg.error;
-        var payload = msg.payload = prepareEventData(ev);
+        var payload = prepareEventData(ev);
+        msg.payload = payload;
         if (payload.title) {
             msg.title = payload.title;
         }

@@ -97,7 +97,7 @@ module.exports = function(RED) {
                         data.expires_in + (new Date().getTime()/1000);
                     credentials.tokenType = data.token_type;
                     RED.nodes.addCredentials(node.id, credentials);
-                    if (typeof cb !== undefined) {
+                    if (typeof cb === 'function') {
                         cb();
                     }
                 }
