@@ -212,7 +212,7 @@ module.exports = function(RED) {
     function AmazonS3OutNode(n) {
         RED.nodes.createNode(this,n);
         this.awsConfig = RED.nodes.getNode(n.aws);
-        this.region = n.region  || "eu-west-1";
+        this.region = n.region || "eu-west-1";
         this.bucket = n.bucket;
         this.filename = n.filename || "";
         this.localFilename = n.localFilename || "";

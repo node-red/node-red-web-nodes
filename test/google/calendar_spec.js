@@ -23,7 +23,7 @@ var nock = require("nock");
 
 function TimeOffset(offsetSeconds) {
     if (!offsetSeconds) {
-     offsetSeconds = 0;
+        offsetSeconds = 0;
     }
     return (new Date((new Date()).getTime()+offsetSeconds*1000));
 }

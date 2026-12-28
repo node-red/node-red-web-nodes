@@ -387,12 +387,12 @@ module.exports = function(RED) {
                     var ev = data.items[i];
                     var evStart = getEventDate(ev);
                     if (evStart) {
-                         if (evStart.getTime() > end.getTime()) {
-                             // timeMax should catch these
-                             break;
-                         } else if (evStart.getTime() > start.getTime()) {
-                             results.events.push(ev);
-                         }
+                        if (evStart.getTime() > end.getTime()) {
+                            // timeMax should catch these
+                            break;
+                        } else if (evStart.getTime() > start.getTime()) {
+                            results.events.push(ev);
+                        }
                     }
                 }
                 if (data.hasOwnProperty('nextPageToken')) {
@@ -450,11 +450,11 @@ module.exports = function(RED) {
                     var ev = data.items[i];
                     var evEnd = getEventDate(ev, 'end');
                     if (evEnd) {
-                         if (evEnd.getTime() > end.getTime()) {
-                             break;
-                         } else if (evEnd.getTime() > start.getTime()) {
-                             results.events.push(ev);
-                         }
+                        if (evEnd.getTime() > end.getTime()) {
+                            break;
+                        } else if (evEnd.getTime() > start.getTime()) {
+                            results.events.push(ev);
+                        }
                     }
                 }
                 if (data.hasOwnProperty('nextPageToken')) {
@@ -514,7 +514,8 @@ module.exports = function(RED) {
             msg = {};
         }
         delete msg.error;
-        var payload = msg.payload = prepareEventData(ev);
+        var payload = prepareEventData(ev);
+        msg.payload = payload;
         if (payload.title) {
             msg.title = payload.title;
         }

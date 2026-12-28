@@ -39,46 +39,46 @@ describe('google places', function () {
             it('can be loaded without credentials', function (done) {
                 helper.load(placesNode,
                     [{
-                            id : "places",
-                            type : "google places"
-                        }
+                        id : "places",
+                        type : "google places"
+                    }
                     ], function () {
-                    var n = helper.getNode("places");
-                    n.should.have.property('id', 'places');
-                    done();
-                });
+                        var n = helper.getNode("places");
+                        n.should.have.property('id', 'places');
+                        done();
+                    });
             });
 
             if (!nock)
-                return;
+            {return;}
             it("should return lat/lon from postcode", function (done) {
                 helper.load([googleNode, placesNode], [{
-                            id : "google-api",
-                            type : "google-api-config"
-                        }, {
-                            id : "input",
-                            type : "helper",
-                            wires : [["places"]]
-                        }, {
-                            id : "places",
-                            type : "google places",
-                            wires : [["output"]],
-                            googleAPI : "google-api"
-                        }, {
-                            id : "output",
-                            type : "helper"
-                        }
-                    ], {
+                    id : "google-api",
+                    type : "google-api-config"
+                }, {
+                    id : "input",
+                    type : "helper",
+                    wires : [["places"]]
+                }, {
+                    id : "places",
+                    type : "google places",
+                    wires : [["output"]],
+                    googleAPI : "google-api"
+                }, {
+                    id : "output",
+                    type : "helper"
+                }
+                ], {
                     "google-api" : {
                         key : "KEY"
                     }
                 }, function () {
                     nock('https://maps.googleapis.com:443')
-                    .get('/maps/api/place/textsearch/json?query=SE10%208XJ&key=KEY')
-                    .reply(200, {
-                        html_attributions : [],
-                        status : "OK",
-                        results : [{
+                        .get('/maps/api/place/textsearch/json?query=SE10%208XJ&key=KEY')
+                        .reply(200, {
+                            html_attributions : [],
+                            status : "OK",
+                            results : [{
                                 icon : "http://example.com/icon.png",
                                 types : ["postal_code"],
                                 name : "SE10 8XJ",
@@ -103,11 +103,11 @@ describe('google places', function () {
                                 },
                                 id : "id1"
                             }
-                        ]
-                    }, {
-                        'content-type' : 'application/json; charset=UTF-8',
-                        'transfer-encoding' : 'chunked'
-                    });
+                            ]
+                        }, {
+                            'content-type' : 'application/json; charset=UTF-8',
+                            'transfer-encoding' : 'chunked'
+                        });
                     var input = helper.getNode("input");
                     input.should.have.property('id', 'input');
                     var places = helper.getNode("places");
@@ -133,33 +133,33 @@ describe('google places', function () {
 
             it("should return place in vicinity", function (done) {
                 helper.load([googleNode, placesNode], [{
-                            id : "google-api",
-                            type : "google-api-config"
-                        }, {
-                            id : "input",
-                            type : "helper",
-                            wires : [["places"]]
-                        }, {
-                            id : "places",
-                            type : "google places",
-                            wires : [["output"]],
-                            googleAPI : "google-api"
-                        }, {
-                            id : "output",
-                            type : "helper"
-                        }
-                    ], {
+                    id : "google-api",
+                    type : "google-api-config"
+                }, {
+                    id : "input",
+                    type : "helper",
+                    wires : [["places"]]
+                }, {
+                    id : "places",
+                    type : "google places",
+                    wires : [["output"]],
+                    googleAPI : "google-api"
+                }, {
+                    id : "output",
+                    type : "helper"
+                }
+                ], {
                     "google-api" : {
                         key : "KEY"
                     }
                 }, function () {
                     nock('https://maps.googleapis.com:443')
-                    .get('/maps/api/place/textsearch/json?location=51.5%2C0&radius=50000&query=Subway&key=KEY')
-                    .reply(200, {
-                        html_attributions : [],
-                        next_page_token : "NPT",
-                        status : "OK",
-                        results : [{
+                        .get('/maps/api/place/textsearch/json?location=51.5%2C0&radius=50000&query=Subway&key=KEY')
+                        .reply(200, {
+                            html_attributions : [],
+                            next_page_token : "NPT",
+                            status : "OK",
+                            results : [{
                                 icon : "http://example.com/icon.png",
                                 types : [
                                     "meal_takeaway",
@@ -184,11 +184,11 @@ describe('google places', function () {
                                 },
                                 id : "id2"
                             }
-                        ]
-                    }, {
-                        'content-type' : 'application/json; charset=UTF-8',
-                        'transfer-encoding' : 'chunked'
-                    });
+                            ]
+                        }, {
+                            'content-type' : 'application/json; charset=UTF-8',
+                            'transfer-encoding' : 'chunked'
+                        });
                     var input = helper.getNode("input");
                     input.should.have.property('id', 'input');
                     var places = helper.getNode("places");
@@ -218,37 +218,37 @@ describe('google places', function () {
 
             it("warns about invalid API key", function (done) {
                 helper.load([googleNode, placesNode], [{
-                            id : "google-api",
-                            type : "google-api-config"
-                        }, {
-                            id : "input",
-                            type : "helper",
-                            wires : [["places"]]
-                        }, {
-                            id : "places",
-                            type : "google places",
-                            wires : [["output"]],
-                            googleAPI : "google-api"
-                        }, {
-                            id : "output",
-                            type : "helper"
-                        }
-                    ], {
+                    id : "google-api",
+                    type : "google-api-config"
+                }, {
+                    id : "input",
+                    type : "helper",
+                    wires : [["places"]]
+                }, {
+                    id : "places",
+                    type : "google places",
+                    wires : [["output"]],
+                    googleAPI : "google-api"
+                }, {
+                    id : "output",
+                    type : "helper"
+                }
+                ], {
                     "google-api" : {
                         key : "INVALID-KEY"
                     }
                 }, function () {
                     nock('https://maps.googleapis.com:443')
-                    .get('/maps/api/place/textsearch/json?query=foobar&key=INVALID-KEY')
-                    .reply(200, {
-                        error_message : "The provided API key is invalid.",
-                        html_attributions : [],
-                        results : [],
-                        status : "REQUEST_DENIED"
-                    }, {
-                        'content-type' : 'application/json; charset=UTF-8',
-                        'transfer-encoding' : 'chunked'
-                    });
+                        .get('/maps/api/place/textsearch/json?query=foobar&key=INVALID-KEY')
+                        .reply(200, {
+                            error_message : "The provided API key is invalid.",
+                            html_attributions : [],
+                            results : [],
+                            status : "REQUEST_DENIED"
+                        }, {
+                            'content-type' : 'application/json; charset=UTF-8',
+                            'transfer-encoding' : 'chunked'
+                        });
                     var input = helper.getNode("input");
                     input.should.have.property('id', 'input');
                     var places = helper.getNode("places");
@@ -258,11 +258,11 @@ describe('google places', function () {
                     var sinon = require("sinon");
                     places.error.restore();
                     var stub = sinon.stub(places, 'error').callsFake(function (err) {
-                            stub.restore();
-                            stub = null;
-                            err.message.should.containEql("API key is invalid");
-                            done();
-                        });
+                        stub.restore();
+                        stub = null;
+                        err.message.should.containEql("API key is invalid");
+                        done();
+                    });
                     input.send({
                         payload : 'foobar'
                     });
@@ -271,35 +271,35 @@ describe('google places', function () {
 
             it("should return a single result", function (done) {
                 helper.load([googleNode, placesNode], [{
-                            id : "google-api",
-                            type : "google-api-config"
-                        }, {
-                            id : "input",
-                            type : "helper",
-                            wires : [["places"]]
-                        }, {
-                            id : "places",
-                            type : "google places",
-                            wires : [["output"]],
-                            googleAPI : "google-api",
-                            outputnumber : 1,
-                            outputas : 'single'
-                        }, {
-                            id : "output",
-                            type : "helper"
-                        }
-                    ], {
+                    id : "google-api",
+                    type : "google-api-config"
+                }, {
+                    id : "input",
+                    type : "helper",
+                    wires : [["places"]]
+                }, {
+                    id : "places",
+                    type : "google places",
+                    wires : [["output"]],
+                    googleAPI : "google-api",
+                    outputnumber : 1,
+                    outputas : 'single'
+                }, {
+                    id : "output",
+                    type : "helper"
+                }
+                ], {
                     "google-api" : {
                         key : "KEY"
                     }
                 }, function () {
                     nock('https://maps.googleapis.com:443')
-                    .get('/maps/api/place/textsearch/json?query=Restaurants%20in%20Washington%20DC&key=KEY')
-                    .reply(200, {
-                        html_attributions : [],
-                        next_page_token : "NPT",
-                        status : "OK",
-                        results : [{
+                        .get('/maps/api/place/textsearch/json?query=Restaurants%20in%20Washington%20DC&key=KEY')
+                        .reply(200, {
+                            html_attributions : [],
+                            next_page_token : "NPT",
+                            status : "OK",
+                            results : [{
                                 "formatted_address" : "2132 Florida Avenue Northwest, Washington, DC 20008, United States",
                                 "geometry" : {
                                     "location" : {
@@ -340,11 +340,11 @@ describe('google places', function () {
                                 "reference" : "ref2",
                                 "types" : ["bar", "restaurant", "food", "establishment"]
                             }
-                        ]
-                    }, {
-                        'content-type' : 'application/json; charset=UTF-8',
-                        'transfer-encoding' : 'chunked'
-                    });
+                            ]
+                        }, {
+                            'content-type' : 'application/json; charset=UTF-8',
+                            'transfer-encoding' : 'chunked'
+                        });
                     var input = helper.getNode("input");
                     input.should.have.property('id', 'input');
                     var places = helper.getNode("places");
@@ -371,35 +371,35 @@ describe('google places', function () {
 
             it("should return multiple results in a single message", function (done) {
                 helper.load([googleNode, placesNode], [{
-                            id : "google-api",
-                            type : "google-api-config"
-                        }, {
-                            id : "input",
-                            type : "helper",
-                            wires : [["places"]]
-                        }, {
-                            id : "places",
-                            type : "google places",
-                            wires : [["output"]],
-                            googleAPI : "google-api",
-                            outputnumber : 20,
-                            outputas : 'single'
-                        }, {
-                            id : "output",
-                            type : "helper"
-                        }
-                    ], {
+                    id : "google-api",
+                    type : "google-api-config"
+                }, {
+                    id : "input",
+                    type : "helper",
+                    wires : [["places"]]
+                }, {
+                    id : "places",
+                    type : "google places",
+                    wires : [["output"]],
+                    googleAPI : "google-api",
+                    outputnumber : 20,
+                    outputas : 'single'
+                }, {
+                    id : "output",
+                    type : "helper"
+                }
+                ], {
                     "google-api" : {
                         key : "KEY"
                     }
                 }, function () {
                     nock('https://maps.googleapis.com:443')
-                    .get('/maps/api/place/textsearch/json?query=Restaurants%20in%20Washington%20DC&key=KEY')
-                    .reply(200, {
-                        html_attributions : [],
-                        next_page_token : "NPT",
-                        status : "OK",
-                        results : [{
+                        .get('/maps/api/place/textsearch/json?query=Restaurants%20in%20Washington%20DC&key=KEY')
+                        .reply(200, {
+                            html_attributions : [],
+                            next_page_token : "NPT",
+                            status : "OK",
+                            results : [{
                                 "formatted_address" : "2132 Florida Avenue Northwest, Washington, DC 20008, United States",
                                 "geometry" : {
                                     "location" : {
@@ -440,11 +440,11 @@ describe('google places', function () {
                                 "reference" : "ref2",
                                 "types" : ["bar", "restaurant", "food", "establishment"]
                             }
-                        ]
-                    }, {
-                        'content-type' : 'application/json; charset=UTF-8',
-                        'transfer-encoding' : 'chunked'
-                    });
+                            ]
+                        }, {
+                            'content-type' : 'application/json; charset=UTF-8',
+                            'transfer-encoding' : 'chunked'
+                        });
                     var input = helper.getNode("input");
                     input.should.have.property('id', 'input');
                     var places = helper.getNode("places");
@@ -490,35 +490,35 @@ describe('google places', function () {
 
             it("should return multiple results in a multiple messages", function (done) {
                 helper.load([googleNode, placesNode], [{
-                            id : "google-api",
-                            type : "google-api-config"
-                        }, {
-                            id : "input",
-                            type : "helper",
-                            wires : [["places"]]
-                        }, {
-                            id : "places",
-                            type : "google places",
-                            wires : [["output"]],
-                            googleAPI : "google-api",
-                            outputnumber : 20,
-                            outputas : 'multiple'
-                        }, {
-                            id : "output",
-                            type : "helper"
-                        }
-                    ], {
+                    id : "google-api",
+                    type : "google-api-config"
+                }, {
+                    id : "input",
+                    type : "helper",
+                    wires : [["places"]]
+                }, {
+                    id : "places",
+                    type : "google places",
+                    wires : [["output"]],
+                    googleAPI : "google-api",
+                    outputnumber : 20,
+                    outputas : 'multiple'
+                }, {
+                    id : "output",
+                    type : "helper"
+                }
+                ], {
                     "google-api" : {
                         key : "KEY"
                     }
                 }, function () {
                     nock('https://maps.googleapis.com:443')
-                    .get('/maps/api/place/textsearch/json?query=Restaurants%20in%20Washington%20DC&key=KEY')
-                    .reply(200, {
-                        html_attributions : [],
-                        next_page_token : "NPT",
-                        status : "OK",
-                        results : [{
+                        .get('/maps/api/place/textsearch/json?query=Restaurants%20in%20Washington%20DC&key=KEY')
+                        .reply(200, {
+                            html_attributions : [],
+                            next_page_token : "NPT",
+                            status : "OK",
+                            results : [{
                                 "formatted_address" : "2132 Florida Avenue Northwest, Washington, DC 20008, United States",
                                 "geometry" : {
                                     "location" : {
@@ -559,11 +559,11 @@ describe('google places', function () {
                                 "reference" : "ref2",
                                 "types" : ["bar", "restaurant", "food", "establishment"]
                             }
-                        ]
-                    }, {
-                        'content-type' : 'application/json; charset=UTF-8',
-                        'transfer-encoding' : 'chunked'
-                    });
+                            ]
+                        }, {
+                            'content-type' : 'application/json; charset=UTF-8',
+                            'transfer-encoding' : 'chunked'
+                        });
                     var input = helper.getNode("input");
                     input.should.have.property('id', 'input');
                     var places = helper.getNode("places");
@@ -611,35 +611,35 @@ describe('google places', function () {
 
             it("should have additional details attached", function (done) {
                 helper.load([googleNode, placesNode], [{
-                            id : "google-api",
-                            type : "google-api-config"
-                        }, {
-                            id : "input",
-                            type : "helper",
-                            wires : [["places"]]
-                        }, {
-                            id : "places",
-                            type : "google places",
-                            wires : [["output"]],
-                            googleAPI : "google-api",
-                            outputnumber : 1,
-                            outputas : 'single'
-                        }, {
-                            id : "output",
-                            type : "helper"
-                        }
-                    ], {
+                    id : "google-api",
+                    type : "google-api-config"
+                }, {
+                    id : "input",
+                    type : "helper",
+                    wires : [["places"]]
+                }, {
+                    id : "places",
+                    type : "google places",
+                    wires : [["output"]],
+                    googleAPI : "google-api",
+                    outputnumber : 1,
+                    outputas : 'single'
+                }, {
+                    id : "output",
+                    type : "helper"
+                }
+                ], {
                     "google-api" : {
                         key : "KEY"
                     }
                 }, function () {
                     nock('https://maps.googleapis.com:443')
-                    .get('/maps/api/place/textsearch/json?query=Restaurants%20in%20Washington%20DC&key=KEY')
-                    .reply(200, {
-                        html_attributions : [],
-                        next_page_token : "NPT",
-                        status : "OK",
-                        results : [{
+                        .get('/maps/api/place/textsearch/json?query=Restaurants%20in%20Washington%20DC&key=KEY')
+                        .reply(200, {
+                            html_attributions : [],
+                            next_page_token : "NPT",
+                            status : "OK",
+                            results : [{
                                 "formatted_address" : "2132 Florida Avenue Northwest, Washington, DC 20008, United States",
                                 "geometry" : {
                                     "location" : {
@@ -680,11 +680,11 @@ describe('google places', function () {
                                 "reference" : "ref2",
                                 "types" : ["bar", "restaurant", "food", "establishment"]
                             }
-                        ]
-                    }, {
-                        'content-type' : 'application/json; charset=UTF-8',
-                        'transfer-encoding' : 'chunked'
-                    });
+                            ]
+                        }, {
+                            'content-type' : 'application/json; charset=UTF-8',
+                            'transfer-encoding' : 'chunked'
+                        });
                     var input = helper.getNode("input");
                     input.should.have.property('id', 'input');
                     var places = helper.getNode("places");
@@ -718,47 +718,47 @@ describe('google places', function () {
             it('can be loaded without credentials', function (done) {
                 helper.load(placesNode,
                     [{
-                            id : "places",
-                            type : "google places"
-                        }
+                        id : "places",
+                        type : "google places"
+                    }
                     ], function () {
-                    var n = helper.getNode("places");
-                    n.should.have.property('id', 'places');
-                    done();
-                });
+                        var n = helper.getNode("places");
+                        n.should.have.property('id', 'places');
+                        done();
+                    });
             });
 
             if (!nock)
-                return;
+            {return;}
             it("should return business information", function (done) {
                 helper.load([googleNode, placesNode], [{
-                            id : "google-api",
-                            type : "google-api-config"
-                        }, {
-                            id : "input",
-                            type : "helper",
-                            wires : [["places"]]
-                        }, {
-                            id : "places",
-                            type : "google places",
-                            wires : [["output"]],
-                            googleAPI : "google-api",
-                            reqType : "placesNearby"
-                        }, {
-                            id : "output",
-                            type : "helper"
-                        }
-                    ], {
+                    id : "google-api",
+                    type : "google-api-config"
+                }, {
+                    id : "input",
+                    type : "helper",
+                    wires : [["places"]]
+                }, {
+                    id : "places",
+                    type : "google places",
+                    wires : [["output"]],
+                    googleAPI : "google-api",
+                    reqType : "placesNearby"
+                }, {
+                    id : "output",
+                    type : "helper"
+                }
+                ], {
                     "google-api" : {
                         key : "KEY"
                     }
                 }, function () {
                     nock('https://maps.googleapis.com:443')
-                    .get('/maps/api/place/nearbysearch/json?location=38.8786589%2C-76.9816788&radius=500&key=KEY')
-                    .reply(200, {
-                        "html_attributions" : [],
-                        "next_page_token" : "NPT",
-                        "results" : [{
+                        .get('/maps/api/place/nearbysearch/json?location=38.8786589%2C-76.9816788&radius=500&key=KEY')
+                        .reply(200, {
+                            "html_attributions" : [],
+                            "next_page_token" : "NPT",
+                            "results" : [{
                                 "geometry" : {
                                     "location" : {
                                         "lat" : 38.8730523,
@@ -809,12 +809,12 @@ describe('google places', function () {
                                 "types" : ["park", "establishment"],
                                 "vicinity" : "Washington"
                             }
-                        ],
-                        "status" : "OK"
-                    }, {
-                        'content-type' : 'application/json; charset=UTF-8',
-                        'transfer-encoding' : 'chunked'
-                    });
+                            ],
+                            "status" : "OK"
+                        }, {
+                            'content-type' : 'application/json; charset=UTF-8',
+                            'transfer-encoding' : 'chunked'
+                        });
                     var input = helper.getNode("input");
                     input.should.have.property('id', 'input');
                     var places = helper.getNode("places");
@@ -849,33 +849,33 @@ describe('google places', function () {
 
             it("should return a single result", function (done) {
                 helper.load([googleNode, placesNode], [{
-                            id : "google-api",
-                            type : "google-api-config"
-                        }, {
-                            id : "input",
-                            type : "helper",
-                            wires : [["places"]]
-                        }, {
-                            id : "places",
-                            type : "google places",
-                            wires : [["output"]],
-                            googleAPI : "google-api",
-                            reqType : "placesNearby"
-                        }, {
-                            id : "output",
-                            type : "helper"
-                        }
-                    ], {
+                    id : "google-api",
+                    type : "google-api-config"
+                }, {
+                    id : "input",
+                    type : "helper",
+                    wires : [["places"]]
+                }, {
+                    id : "places",
+                    type : "google places",
+                    wires : [["output"]],
+                    googleAPI : "google-api",
+                    reqType : "placesNearby"
+                }, {
+                    id : "output",
+                    type : "helper"
+                }
+                ], {
                     "google-api" : {
                         key : "KEY"
                     }
                 }, function () {
                     nock('https://maps.googleapis.com:443')
-                    .get('/maps/api/place/nearbysearch/json?location=38.8786589%2C-76.9816788&radius=500&key=KEY')
-                    .reply(200, {
-                        "html_attributions" : [],
-                        "next_page_token" : "NPT",
-                        "results" : [{
+                        .get('/maps/api/place/nearbysearch/json?location=38.8786589%2C-76.9816788&radius=500&key=KEY')
+                        .reply(200, {
+                            "html_attributions" : [],
+                            "next_page_token" : "NPT",
+                            "results" : [{
                                 "geometry" : {
                                     "location" : {
                                         "lat" : 38.8730523,
@@ -926,12 +926,12 @@ describe('google places', function () {
                                 "types" : ["park", "establishment"],
                                 "vicinity" : "Washington"
                             }
-                        ],
-                        "status" : "OK"
-                    }, {
-                        'content-type' : 'application/json; charset=UTF-8',
-                        'transfer-encoding' : 'chunked'
-                    });
+                            ],
+                            "status" : "OK"
+                        }, {
+                            'content-type' : 'application/json; charset=UTF-8',
+                            'transfer-encoding' : 'chunked'
+                        });
                     var input = helper.getNode("input");
                     input.should.have.property('id', 'input');
                     var places = helper.getNode("places");
@@ -967,35 +967,35 @@ describe('google places', function () {
 
             it("should return multiple results as a single msg", function (done) {
                 helper.load([googleNode, placesNode], [{
-                            id : "google-api",
-                            type : "google-api-config"
-                        }, {
-                            id : "input",
-                            type : "helper",
-                            wires : [["places"]]
-                        }, {
-                            id : "places",
-                            type : "google places",
-                            wires : [["output"]],
-                            googleAPI : "google-api",
-                            reqType : "placesNearby",
-                            outputnumber : 20,
-                            outputas : 'single'
-                        }, {
-                            id : "output",
-                            type : "helper"
-                        }
-                    ], {
+                    id : "google-api",
+                    type : "google-api-config"
+                }, {
+                    id : "input",
+                    type : "helper",
+                    wires : [["places"]]
+                }, {
+                    id : "places",
+                    type : "google places",
+                    wires : [["output"]],
+                    googleAPI : "google-api",
+                    reqType : "placesNearby",
+                    outputnumber : 20,
+                    outputas : 'single'
+                }, {
+                    id : "output",
+                    type : "helper"
+                }
+                ], {
                     "google-api" : {
                         key : "KEY"
                     }
                 }, function () {
                     nock('https://maps.googleapis.com:443')
-                    .get('/maps/api/place/nearbysearch/json?location=38.8786589%2C-76.9816788&radius=500&key=KEY')
-                    .reply(200, {
-                        "html_attributions" : [],
-                        "next_page_token" : "NPT",
-                        "results" : [{
+                        .get('/maps/api/place/nearbysearch/json?location=38.8786589%2C-76.9816788&radius=500&key=KEY')
+                        .reply(200, {
+                            "html_attributions" : [],
+                            "next_page_token" : "NPT",
+                            "results" : [{
                                 "geometry" : {
                                     "location" : {
                                         "lat" : 38.8730523,
@@ -1041,12 +1041,12 @@ describe('google places', function () {
                                 "types" : ["cemetery", "establishment"],
                                 "vicinity" : "1801 E Street Southeast, Washington"
                             }
-                        ],
-                        "status" : "OK"
-                    }, {
-                        'content-type' : 'application/json; charset=UTF-8',
-                        'transfer-encoding' : 'chunked'
-                    });
+                            ],
+                            "status" : "OK"
+                        }, {
+                            'content-type' : 'application/json; charset=UTF-8',
+                            'transfer-encoding' : 'chunked'
+                        });
                     var input = helper.getNode("input");
                     input.should.have.property('id', 'input');
                     var places = helper.getNode("places");
@@ -1104,35 +1104,35 @@ describe('google places', function () {
 
             it("should return multiple results as multiple msgs", function (done) {
                 helper.load([googleNode, placesNode], [{
-                            id : "google-api",
-                            type : "google-api-config"
-                        }, {
-                            id : "input",
-                            type : "helper",
-                            wires : [["places"]]
-                        }, {
-                            id : "places",
-                            type : "google places",
-                            wires : [["output"]],
-                            googleAPI : "google-api",
-                            reqType : "placesNearby",
-                            outputnumber : 20,
-                            outputas : 'multiple'
-                        }, {
-                            id : "output",
-                            type : "helper"
-                        }
-                    ], {
+                    id : "google-api",
+                    type : "google-api-config"
+                }, {
+                    id : "input",
+                    type : "helper",
+                    wires : [["places"]]
+                }, {
+                    id : "places",
+                    type : "google places",
+                    wires : [["output"]],
+                    googleAPI : "google-api",
+                    reqType : "placesNearby",
+                    outputnumber : 20,
+                    outputas : 'multiple'
+                }, {
+                    id : "output",
+                    type : "helper"
+                }
+                ], {
                     "google-api" : {
                         key : "KEY"
                     }
                 }, function () {
                     nock('https://maps.googleapis.com:443')
-                    .get('/maps/api/place/nearbysearch/json?location=38.8786589%2C-76.9816788&radius=500&key=KEY')
-                    .reply(200, {
-                        "html_attributions" : [],
-                        "next_page_token" : "NPT",
-                        "results" : [{
+                        .get('/maps/api/place/nearbysearch/json?location=38.8786589%2C-76.9816788&radius=500&key=KEY')
+                        .reply(200, {
+                            "html_attributions" : [],
+                            "next_page_token" : "NPT",
+                            "results" : [{
                                 "geometry" : {
                                     "location" : {
                                         "lat" : 38.8730523,
@@ -1178,12 +1178,12 @@ describe('google places', function () {
                                 "types" : ["cemetery", "establishment"],
                                 "vicinity" : "1801 E Street Southeast, Washington"
                             }
-                        ],
-                        "status" : "OK"
-                    }, {
-                        'content-type' : 'application/json; charset=UTF-8',
-                        'transfer-encoding' : 'chunked'
-                    });
+                            ],
+                            "status" : "OK"
+                        }, {
+                            'content-type' : 'application/json; charset=UTF-8',
+                            'transfer-encoding' : 'chunked'
+                        });
                     var input = helper.getNode("input");
                     input.should.have.property('id', 'input');
                     var places = helper.getNode("places");
@@ -1243,33 +1243,33 @@ describe('google places', function () {
 
             it("should attach additional details", function (done) {
                 helper.load([googleNode, placesNode], [{
-                            id : "google-api",
-                            type : "google-api-config"
-                        }, {
-                            id : "input",
-                            type : "helper",
-                            wires : [["places"]]
-                        }, {
-                            id : "places",
-                            type : "google places",
-                            wires : [["output"]],
-                            googleAPI : "google-api",
-                            reqType : "placesNearby"
-                        }, {
-                            id : "output",
-                            type : "helper"
-                        }
-                    ], {
+                    id : "google-api",
+                    type : "google-api-config"
+                }, {
+                    id : "input",
+                    type : "helper",
+                    wires : [["places"]]
+                }, {
+                    id : "places",
+                    type : "google places",
+                    wires : [["output"]],
+                    googleAPI : "google-api",
+                    reqType : "placesNearby"
+                }, {
+                    id : "output",
+                    type : "helper"
+                }
+                ], {
                     "google-api" : {
                         key : "KEY"
                     }
                 }, function () {
                     nock('https://maps.googleapis.com:443')
-                    .get('/maps/api/place/nearbysearch/json?location=38.88128%2C-76.980562&radius=500&key=KEY')
-                    .reply(200, {
-                        "html_attributions" : [],
-                        "next_page_token" : "NPT",
-                        "results" : [{
+                        .get('/maps/api/place/nearbysearch/json?location=38.88128%2C-76.980562&radius=500&key=KEY')
+                        .reply(200, {
+                            "html_attributions" : [],
+                            "next_page_token" : "NPT",
+                            "results" : [{
                                 "geometry" : {
                                     "location" : {
                                         "lat" : 38.88128,
@@ -1290,12 +1290,12 @@ describe('google places', function () {
                                 "types" : ["cemetery", "establishment"],
                                 "vicinity" : "1801 E Street Southeast, Washington"
                             }
-                        ],
-                        "status" : "OK"
-                    }, {
-                        'content-type' : 'application/json; charset=UTF-8',
-                        'transfer-encoding' : 'chunked'
-                    });
+                            ],
+                            "status" : "OK"
+                        }, {
+                            'content-type' : 'application/json; charset=UTF-8',
+                            'transfer-encoding' : 'chunked'
+                        });
                     var input = helper.getNode("input");
                     input.should.have.property('id', 'input');
                     var places = helper.getNode("places");
@@ -1328,38 +1328,38 @@ describe('google places', function () {
 
             it("warns about invalid API key", function (done) {
                 helper.load([googleNode, placesNode], [{
-                            id : "google-api",
-                            type : "google-api-config"
-                        }, {
-                            id : "input",
-                            type : "helper",
-                            wires : [["places"]]
-                        }, {
-                            id : "places",
-                            type : "google places",
-                            wires : [["output"]],
-                            googleAPI : "google-api",
-                            reqType : 'placesNearby'
-                        }, {
-                            id : "output",
-                            type : "helper"
-                        }
-                    ], {
+                    id : "google-api",
+                    type : "google-api-config"
+                }, {
+                    id : "input",
+                    type : "helper",
+                    wires : [["places"]]
+                }, {
+                    id : "places",
+                    type : "google places",
+                    wires : [["output"]],
+                    googleAPI : "google-api",
+                    reqType : 'placesNearby'
+                }, {
+                    id : "output",
+                    type : "helper"
+                }
+                ], {
                     "google-api" : {
                         key : "INVALID-KEY"
                     }
                 }, function () {
                     nock('https://maps.googleapis.com:443')
-                    .get('/maps/api/place/nearbysearch/json?location=0%2C0&radius=500&key=INVALID-KEY')
-                    .reply(200, {
-                        error_message : "The provided API key is invalid.",
-                        html_attributions : [],
-                        results : [],
-                        status : "REQUEST_DENIED"
-                    }, {
-                        'content-type' : 'application/json; charset=UTF-8',
-                        'transfer-encoding' : 'chunked'
-                    });
+                        .get('/maps/api/place/nearbysearch/json?location=0%2C0&radius=500&key=INVALID-KEY')
+                        .reply(200, {
+                            error_message : "The provided API key is invalid.",
+                            html_attributions : [],
+                            results : [],
+                            status : "REQUEST_DENIED"
+                        }, {
+                            'content-type' : 'application/json; charset=UTF-8',
+                            'transfer-encoding' : 'chunked'
+                        });
                     var input = helper.getNode("input");
                     input.should.have.property('id', 'input');
                     var places = helper.getNode("places");
@@ -1369,11 +1369,11 @@ describe('google places', function () {
                     var sinon = require("sinon");
                     places.error.restore();
                     var stub = sinon.stub(places, 'error').callsFake(function (err) {
-                            stub.restore();
-                            stub = null;
-                            err.message.should.containEql("API key is invalid");
-                            done();
-                        });
+                        stub.restore();
+                        stub = null;
+                        err.message.should.containEql("API key is invalid");
+                        done();
+                    });
                     input.send({
                         location : {
                             lat : 0,
@@ -1391,48 +1391,48 @@ describe('google places', function () {
             it('can be loaded without credentials', function (done) {
                 helper.load(placesNode,
                     [{
-                            id : "places",
-                            type : "google places"
-                        }
+                        id : "places",
+                        type : "google places"
+                    }
                     ], function () {
-                    var n = helper.getNode("places");
-                    n.should.have.property('id', 'places');
-                    done();
-                });
+                        var n = helper.getNode("places");
+                        n.should.have.property('id', 'places');
+                        done();
+                    });
             });
 
             if (!nock)
-                return;
+            {return;}
             it("should return business details", function (done) {
                 helper.load([googleNode, placesNode], [{
-                            id : "google-api",
-                            type : "google-api-config"
-                        }, {
-                            id : "input",
-                            type : "helper",
-                            wires : [["places"]]
-                        }, {
-                            id : "places",
-                            type : "google places",
-                            wires : [["output"]],
-                            googleAPI : "google-api",
-                            reqType : "placesDetails"
-                        }, {
-                            id : "output",
-                            type : "helper"
-                        }
-                    ], {
+                    id : "google-api",
+                    type : "google-api-config"
+                }, {
+                    id : "input",
+                    type : "helper",
+                    wires : [["places"]]
+                }, {
+                    id : "places",
+                    type : "google places",
+                    wires : [["output"]],
+                    googleAPI : "google-api",
+                    reqType : "placesDetails"
+                }, {
+                    id : "output",
+                    type : "helper"
+                }
+                ], {
                     "google-api" : {
                         key : "KEY"
                     }
                 }, function () {
                     nock('https://maps.googleapis.com:443')
-                    .get('/maps/api/place/details/json?placeid=ChIJoZNwK0u4t4kRP-WslpNv7vo&key=KEY')
-                    .reply(200, {
-                        "html_attributions" : [],
-                        "next_page_token" : "NPT",
-                        "result" : {
-                            "address_components" : [{
+                        .get('/maps/api/place/details/json?placeid=ChIJoZNwK0u4t4kRP-WslpNv7vo&key=KEY')
+                        .reply(200, {
+                            "html_attributions" : [],
+                            "next_page_token" : "NPT",
+                            "result" : {
+                                "address_components" : [{
                                     "long_name" : "1432",
                                     "short_name" : "1432",
                                     "types" : ["street_number"]
@@ -1457,23 +1457,23 @@ describe('google places', function () {
                                     "short_name" : "20003",
                                     "types" : ["postal_code"]
                                 }
-                            ],
-                            "adr_address" : "\u003cspan class=\"street-address\"\u003e1432 Pennsylvania Avenue Southeast\u003c/span\u003e, \u003cspan class=\"locality\"\u003eWashington\u003c/span\u003e, \u003cspan class=\"region\"\u003eDC\u003c/span\u003e \u003cspan class=\"postal-code\"\u003e20003\u003c/span\u003e, \u003cspan class=\"country-name\"\u003eUnited States\u003c/span\u003e",
-                            "formatted_address" : "1432 Pennsylvania Avenue Southeast, Washington, DC 20003, United States",
-                            "formatted_phone_number" : "(202) 543-2323",
-                            "geometry" : {
-                                "location" : {
-                                    "lat" : 38.880106,
-                                    "lng" : -76.984193
-                                }
-                            },
-                            "icon" : "http://maps.gstatic.com/mapfiles/place_api/icons/bar-71.png",
-                            "id" : "id1",
-                            "international_phone_number" : "+1 202-543-2323",
-                            "name" : "Wisdom",
-                            "opening_hours" : {
-                                "open_now" : true,
-                                "periods" : [{
+                                ],
+                                "adr_address" : "\u003cspan class=\"street-address\"\u003e1432 Pennsylvania Avenue Southeast\u003c/span\u003e, \u003cspan class=\"locality\"\u003eWashington\u003c/span\u003e, \u003cspan class=\"region\"\u003eDC\u003c/span\u003e \u003cspan class=\"postal-code\"\u003e20003\u003c/span\u003e, \u003cspan class=\"country-name\"\u003eUnited States\u003c/span\u003e",
+                                "formatted_address" : "1432 Pennsylvania Avenue Southeast, Washington, DC 20003, United States",
+                                "formatted_phone_number" : "(202) 543-2323",
+                                "geometry" : {
+                                    "location" : {
+                                        "lat" : 38.880106,
+                                        "lng" : -76.984193
+                                    }
+                                },
+                                "icon" : "http://maps.gstatic.com/mapfiles/place_api/icons/bar-71.png",
+                                "id" : "id1",
+                                "international_phone_number" : "+1 202-543-2323",
+                                "name" : "Wisdom",
+                                "opening_hours" : {
+                                    "open_now" : true,
+                                    "periods" : [{
                                         "close" : {
                                             "day" : 1,
                                             "time" : "0000"
@@ -1528,26 +1528,26 @@ describe('google places', function () {
                                             "time" : "1730"
                                         }
                                     }
-                                ],
-                                "weekday_text" : [
-                                    "Monday: Closed",
-                                    "Tuesday: 5:30 pm – 12:00 am",
-                                    "Wednesday: 5:30 pm – 12:00 am",
-                                    "Thursday: 5:30 pm – 12:00 am",
-                                    "Friday: 5:30 pm – 12:00 am",
-                                    "Saturday: 5:30 pm – 12:00 am",
-                                    "Sunday: 5:30 pm – 12:00 am"
-                                ]
-                            },
-                            "place_id" : "ChIJoZNwK0u4t4kRP-WslpNv7vo",
-                            "price_level" : 3,
-                            "rating" : 4.4,
-                            "reference" : "ref1",
-                            "reviews" : [{
+                                    ],
+                                    "weekday_text" : [
+                                        "Monday: Closed",
+                                        "Tuesday: 5:30 pm – 12:00 am",
+                                        "Wednesday: 5:30 pm – 12:00 am",
+                                        "Thursday: 5:30 pm – 12:00 am",
+                                        "Friday: 5:30 pm – 12:00 am",
+                                        "Saturday: 5:30 pm – 12:00 am",
+                                        "Sunday: 5:30 pm – 12:00 am"
+                                    ]
+                                },
+                                "place_id" : "ChIJoZNwK0u4t4kRP-WslpNv7vo",
+                                "price_level" : 3,
+                                "rating" : 4.4,
+                                "reference" : "ref1",
+                                "reviews" : [{
                                     "aspects" : [{
-                                            "rating" : 3,
-                                            "type" : "overall"
-                                        }
+                                        "rating" : 3,
+                                        "type" : "overall"
+                                    }
                                     ],
                                     "author_name" : "Reviewer A",
                                     "author_url" : "https://plus.google.com/reviewer1",
@@ -1556,20 +1556,20 @@ describe('google places', function () {
                                     "text" : "Review Text!",
                                     "time" : 1000000000
                                 }
-                            ],
-                            "scope" : "GOOGLE",
-                            "types" : ["night_club", "bar", "establishment"],
-                            "url" : "https://plus.google.com/112120847116880347097/about?hl=en-US",
-                            "user_ratings_total" : 11,
-                            "utc_offset" : -300,
-                            "vicinity" : "1432 Pennsylvania Avenue Southeast, Washington",
-                            "website" : "http://dcwisdom.com/"
-                        },
-                        "status" : "OK"
-                    }, {
-                        'content-type' : 'application/json; charset=UTF-8',
-                        'transfer-encoding' : 'chunked'
-                    });
+                                ],
+                                "scope" : "GOOGLE",
+                                "types" : ["night_club", "bar", "establishment"],
+                                "url" : "https://plus.google.com/112120847116880347097/about?hl=en-US",
+                                "user_ratings_total" : 11,
+                                "utc_offset" : -300,
+                                "vicinity" : "1432 Pennsylvania Avenue Southeast, Washington",
+                                "website" : "http://dcwisdom.com/"
+                            },
+                            "status" : "OK"
+                        }, {
+                            'content-type' : 'application/json; charset=UTF-8',
+                            'transfer-encoding' : 'chunked'
+                        });
                     var input = helper.getNode("input");
                     input.should.have.property('id', 'input');
                     var places = helper.getNode("places");
@@ -1603,38 +1603,38 @@ describe('google places', function () {
 
             it("warns about invalid API key", function (done) {
                 helper.load([googleNode, placesNode], [{
-                            id : "google-api",
-                            type : "google-api-config"
-                        }, {
-                            id : "input",
-                            type : "helper",
-                            wires : [["places"]]
-                        }, {
-                            id : "places",
-                            type : "google places",
-                            wires : [["output"]],
-                            googleAPI : "google-api",
-                            reqType : 'placesDetails'
-                        }, {
-                            id : "output",
-                            type : "helper"
-                        }
-                    ], {
+                    id : "google-api",
+                    type : "google-api-config"
+                }, {
+                    id : "input",
+                    type : "helper",
+                    wires : [["places"]]
+                }, {
+                    id : "places",
+                    type : "google places",
+                    wires : [["output"]],
+                    googleAPI : "google-api",
+                    reqType : 'placesDetails'
+                }, {
+                    id : "output",
+                    type : "helper"
+                }
+                ], {
                     "google-api" : {
                         key : "INVALID-KEY"
                     }
                 }, function () {
                     nock('https://maps.googleapis.com:443')
-                    .get('/maps/api/place/details/json?placeid=ChIJoZNwK0u4t4kRP-WslpNv7vo&key=INVALID-KEY')
-                    .reply(200, {
-                        error_message : "The provided API key is invalid.",
-                        html_attributions : [],
-                        results : [],
-                        status : "REQUEST_DENIED"
-                    }, {
-                        'content-type' : 'application/json; charset=UTF-8',
-                        'transfer-encoding' : 'chunked'
-                    });
+                        .get('/maps/api/place/details/json?placeid=ChIJoZNwK0u4t4kRP-WslpNv7vo&key=INVALID-KEY')
+                        .reply(200, {
+                            error_message : "The provided API key is invalid.",
+                            html_attributions : [],
+                            results : [],
+                            status : "REQUEST_DENIED"
+                        }, {
+                            'content-type' : 'application/json; charset=UTF-8',
+                            'transfer-encoding' : 'chunked'
+                        });
                     var input = helper.getNode("input");
                     input.should.have.property('id', 'input');
                     var places = helper.getNode("places");
@@ -1644,11 +1644,11 @@ describe('google places', function () {
                     var sinon = require("sinon");
                     places.error.restore();
                     var stub = sinon.stub(places, 'error').callsFake(function (err) {
-                            stub.restore();
-                            stub = null;
-                            err.message.should.containEql("API key is invalid");
-                            done();
-                        });
+                        stub.restore();
+                        stub = null;
+                        err.message.should.containEql("API key is invalid");
+                        done();
+                    });
                     input.send({
                         placeid : 'ChIJoZNwK0u4t4kRP-WslpNv7vo'
                     });

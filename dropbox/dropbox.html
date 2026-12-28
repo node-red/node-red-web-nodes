@@ -122,7 +122,7 @@
                         sha256Hash = await crypto.subtle.digest('SHA-256', codeVerifierArray);
                     }
                     else {
-                        sha256Obj = sha256.create();
+                        var sha256Obj = sha256.create();
                         sha256Obj.update(codeVerifierArray);
                         sha256Hash = sha256Obj.array();
                     }

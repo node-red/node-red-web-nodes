@@ -34,10 +34,10 @@ describe('google directions', function () {
 
     it('can be loaded without credentials', function (done) {
         helper.load(directionsNode, [{
-                id: "directions",
-                type: "google directions"
-    }
-   ], function () {
+            id: "directions",
+            type: "google directions"
+        }
+        ], function () {
             var n = helper.getNode("directions");
             n.should.have.property('id', 'directions');
             done();
@@ -45,22 +45,22 @@ describe('google directions', function () {
     });
 
     if (!nock)
-        return;
+    {return;}
 
     it("should succeed with all properties returned", function (done) {
         helper.load([googleNode, directionsNode], [{
-                id: "input",
-                type: "helper",
-                wires: [["directions"]]
-     }, {
-                id: "directions",
-                type: "google directions",
-                wires: [["output"]],
-     }, {
-                id: "output",
-                type: "helper"
-     }
-    ], function () {
+            id: "input",
+            type: "helper",
+            wires: [["directions"]]
+        }, {
+            id: "directions",
+            type: "google directions",
+            wires: [["output"]],
+        }, {
+            id: "output",
+            type: "helper"
+        }
+        ], function () {
             nock('https://maps.googleapis.com:443')
                 .get('/maps/api/directions/json?key=KEY&origin=Toronto&destination=Montreal')
                 .reply(200, {
@@ -120,7 +120,7 @@ describe('google directions', function () {
                                                 "lng": -79.3827675
                                             },
                                             "travel_mode": "DRIVING"
-         },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "2.5 km",
@@ -144,7 +144,7 @@ describe('google directions', function () {
                                                 "lng": -79.38373319999999
                                             },
                                             "travel_mode": "DRIVING"
-         },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.2 km",
@@ -167,7 +167,7 @@ describe('google directions', function () {
                                                 "lng": -79.3545312
                                             },
                                             "travel_mode": "DRIVING"
-         },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "12.9 km",
@@ -191,7 +191,7 @@ describe('google directions', function () {
                                                 "lng": -79.3554817
                                             },
                                             "travel_mode": "DRIVING"
-         },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "1.1 km",
@@ -215,7 +215,7 @@ describe('google directions', function () {
                                                 "lng": -79.33669359999999
                                             },
                                             "travel_mode": "DRIVING"
-         },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "23.0 km",
@@ -239,7 +239,7 @@ describe('google directions', function () {
                                                 "lng": -79.32926310000001
                                             },
                                             "travel_mode": "DRIVING"
-         },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "428 km",
@@ -263,7 +263,7 @@ describe('google directions', function () {
                                                 "lng": -79.07197540000001
                                             },
                                             "travel_mode": "DRIVING"
-         },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "67.3 km",
@@ -286,7 +286,7 @@ describe('google directions', function () {
                                                 "lng": -74.3482841
                                             },
                                             "travel_mode": "DRIVING"
-         },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "3.4 km",
@@ -310,7 +310,7 @@ describe('google directions', function () {
                                                 "lng": -73.6095157
                                             },
                                             "travel_mode": "DRIVING"
-         },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.9 km",
@@ -334,7 +334,7 @@ describe('google directions', function () {
                                                 "lng": -73.58310320000001
                                             },
                                             "travel_mode": "DRIVING"
-         },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "1.4 km",
@@ -358,7 +358,7 @@ describe('google directions', function () {
                                                 "lng": -73.57746179999999
                                             },
                                             "travel_mode": "DRIVING"
-         },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "15 m",
@@ -382,19 +382,19 @@ describe('google directions', function () {
                                                 "lng": -73.56734449999999
                                             },
                                             "travel_mode": "DRIVING"
-         }
-         ],
+                                        }
+                                    ],
                                     "via_waypoint": []
-      }
-      ],
+                                }
+                            ],
                             "overview_polyline": {
                                 "points": "POINTS"
                             },
                             "summary": "ON-401 E",
                             "warnings": [],
                             "waypoint_order": []
-      }
-      ],
+                        }
+                    ],
                     "status": "OK"
                 }, {
                     'content-type': 'application/json; charset=UTF-8',
@@ -464,18 +464,18 @@ describe('google directions', function () {
 
     it("should succeed without a key", function (done) {
         helper.load([googleNode, directionsNode], [{
-                id: "input",
-                type: "helper",
-                wires: [["directions"]]
-     }, {
-                id: "directions",
-                type: "google directions",
-                wires: [["output"]],
-     }, {
-                id: "output",
-                type: "helper"
-     }
-    ], function () {
+            id: "input",
+            type: "helper",
+            wires: [["directions"]]
+        }, {
+            id: "directions",
+            type: "google directions",
+            wires: [["output"]],
+        }, {
+            id: "output",
+            type: "helper"
+        }
+        ], function () {
             nock('https://maps.googleapis.com:443')
                 .get('/maps/api/directions/json?origin=Toronto&destination=Montreal')
                 .reply(200, {
@@ -535,7 +535,7 @@ describe('google directions', function () {
                                                 "lng": -79.3827675
                                             },
                                             "travel_mode": "DRIVING"
-         },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "2.5 km",
@@ -559,7 +559,7 @@ describe('google directions', function () {
                                                 "lng": -79.38373319999999
                                             },
                                             "travel_mode": "DRIVING"
-         },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.2 km",
@@ -582,7 +582,7 @@ describe('google directions', function () {
                                                 "lng": -79.3545312
                                             },
                                             "travel_mode": "DRIVING"
-         },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "12.9 km",
@@ -606,7 +606,7 @@ describe('google directions', function () {
                                                 "lng": -79.3554817
                                             },
                                             "travel_mode": "DRIVING"
-         },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "1.1 km",
@@ -630,7 +630,7 @@ describe('google directions', function () {
                                                 "lng": -79.33669359999999
                                             },
                                             "travel_mode": "DRIVING"
-         },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "23.0 km",
@@ -654,7 +654,7 @@ describe('google directions', function () {
                                                 "lng": -79.32926310000001
                                             },
                                             "travel_mode": "DRIVING"
-         },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "428 km",
@@ -678,7 +678,7 @@ describe('google directions', function () {
                                                 "lng": -79.07197540000001
                                             },
                                             "travel_mode": "DRIVING"
-         },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "67.3 km",
@@ -701,7 +701,7 @@ describe('google directions', function () {
                                                 "lng": -74.3482841
                                             },
                                             "travel_mode": "DRIVING"
-         },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "3.4 km",
@@ -725,7 +725,7 @@ describe('google directions', function () {
                                                 "lng": -73.6095157
                                             },
                                             "travel_mode": "DRIVING"
-         },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.9 km",
@@ -749,7 +749,7 @@ describe('google directions', function () {
                                                 "lng": -73.58310320000001
                                             },
                                             "travel_mode": "DRIVING"
-         },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "1.4 km",
@@ -773,7 +773,7 @@ describe('google directions', function () {
                                                 "lng": -73.57746179999999
                                             },
                                             "travel_mode": "DRIVING"
-         },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "15 m",
@@ -797,19 +797,19 @@ describe('google directions', function () {
                                                 "lng": -73.56734449999999
                                             },
                                             "travel_mode": "DRIVING"
-         }
-         ],
+                                        }
+                                    ],
                                     "via_waypoint": []
-      }
-      ],
+                                }
+                            ],
                             "overview_polyline": {
                                 "points": "POINTS"
                             },
                             "summary": "ON-401 E",
                             "warnings": [],
                             "waypoint_order": []
-      }
-      ],
+                        }
+                    ],
                     "status": "OK"
                 }, {
                     'content-type': 'application/json; charset=UTF-8',
@@ -837,18 +837,18 @@ describe('google directions', function () {
 
     it("should filter route by transit mode", function (done) {
         helper.load([googleNode, directionsNode], [{
-                id: "input",
-                type: "helper",
-                wires: [["directions"]]
-     }, {
-                id: "directions",
-                type: "google directions",
-                wires: [["output"]],
-     }, {
-                id: "output",
-                type: "helper"
-     }
-    ], function () {
+            id: "input",
+            type: "helper",
+            wires: [["directions"]]
+        }, {
+            id: "directions",
+            type: "google directions",
+            wires: [["output"]],
+        }, {
+            id: "output",
+            type: "helper"
+        }
+        ], function () {
             nock('https://maps.googleapis.com:443')
                 .get('/maps/api/directions/json?key=KEY&origin=Washington%2C%20DC&destination=Alexandria%2C%20VA&mode=bicycling')
                 .reply(200, {
@@ -908,7 +908,7 @@ describe('google directions', function () {
                                                 "lng": -77.03690619999999
                                             },
                                             "travel_mode": "BICYCLING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "148 ft",
@@ -931,7 +931,7 @@ describe('google directions', function () {
                                                 "lng": -77.03610750000001
                                             },
                                             "travel_mode": "BICYCLING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "358 ft",
@@ -955,7 +955,7 @@ describe('google directions', function () {
                                                 "lng": -77.0357143
                                             },
                                             "travel_mode": "BICYCLING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.5 mi",
@@ -979,7 +979,7 @@ describe('google directions', function () {
                                                 "lng": -77.03455989999999
                                             },
                                             "travel_mode": "BICYCLING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "440 ft",
@@ -1002,7 +1002,7 @@ describe('google directions', function () {
                                                 "lng": -77.0345981
                                             },
                                             "travel_mode": "BICYCLING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.1 mi",
@@ -1026,7 +1026,7 @@ describe('google directions', function () {
                                                 "lng": -77.03513700000001
                                             },
                                             "travel_mode": "BICYCLING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "413 ft",
@@ -1050,7 +1050,7 @@ describe('google directions', function () {
                                                 "lng": -77.0350902
                                             },
                                             "travel_mode": "BICYCLING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.5 mi",
@@ -1074,7 +1074,7 @@ describe('google directions', function () {
                                                 "lng": -77.0336375
                                             },
                                             "travel_mode": "BICYCLING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "89 ft",
@@ -1098,7 +1098,7 @@ describe('google directions', function () {
                                                 "lng": -77.03364569999999
                                             },
                                             "travel_mode": "BICYCLING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.1 mi",
@@ -1122,7 +1122,7 @@ describe('google directions', function () {
                                                 "lng": -77.033948
                                             },
                                             "travel_mode": "BICYCLING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "75 ft",
@@ -1146,7 +1146,7 @@ describe('google directions', function () {
                                                 "lng": -77.03311239999999
                                             },
                                             "travel_mode": "BICYCLING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.2 mi",
@@ -1170,7 +1170,7 @@ describe('google directions', function () {
                                                 "lng": -77.0328612
                                             },
                                             "travel_mode": "BICYCLING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "52 ft",
@@ -1194,7 +1194,7 @@ describe('google directions', function () {
                                                 "lng": -77.03365980000001
                                             },
                                             "travel_mode": "BICYCLING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.2 mi",
@@ -1218,7 +1218,7 @@ describe('google directions', function () {
                                                 "lng": -77.0337926
                                             },
                                             "travel_mode": "BICYCLING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "417 ft",
@@ -1242,7 +1242,7 @@ describe('google directions', function () {
                                                 "lng": -77.0338462
                                             },
                                             "travel_mode": "BICYCLING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.3 mi",
@@ -1266,7 +1266,7 @@ describe('google directions', function () {
                                                 "lng": -77.0331922
                                             },
                                             "travel_mode": "BICYCLING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.1 mi",
@@ -1290,7 +1290,7 @@ describe('google directions', function () {
                                                 "lng": -77.0353059
                                             },
                                             "travel_mode": "BICYCLING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.6 mi",
@@ -1314,7 +1314,7 @@ describe('google directions', function () {
                                                 "lng": -77.0370494
                                             },
                                             "travel_mode": "BICYCLING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "1.3 mi",
@@ -1338,7 +1338,7 @@ describe('google directions', function () {
                                                 "lng": -77.0454924
                                             },
                                             "travel_mode": "BICYCLING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.3 mi",
@@ -1362,7 +1362,7 @@ describe('google directions', function () {
                                                 "lng": -77.0452198
                                             },
                                             "travel_mode": "BICYCLING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "1.1 mi",
@@ -1386,7 +1386,7 @@ describe('google directions', function () {
                                                 "lng": -77.04660819999999
                                             },
                                             "travel_mode": "BICYCLING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "1.5 mi",
@@ -1410,7 +1410,7 @@ describe('google directions', function () {
                                                 "lng": -77.0480202
                                             },
                                             "travel_mode": "BICYCLING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.1 mi",
@@ -1433,7 +1433,7 @@ describe('google directions', function () {
                                                 "lng": -77.04353829999999
                                             },
                                             "travel_mode": "BICYCLING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.2 mi",
@@ -1457,7 +1457,7 @@ describe('google directions', function () {
                                                 "lng": -77.043695
                                             },
                                             "travel_mode": "BICYCLING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "1.0 mi",
@@ -1481,7 +1481,7 @@ describe('google directions', function () {
                                                 "lng": -77.0407637
                                             },
                                             "travel_mode": "BICYCLING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.1 mi",
@@ -1505,7 +1505,7 @@ describe('google directions', function () {
                                                 "lng": -77.04388969999999
                                             },
                                             "travel_mode": "BICYCLING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "144 ft",
@@ -1529,7 +1529,7 @@ describe('google directions', function () {
                                                 "lng": -77.0460568
                                             },
                                             "travel_mode": "BICYCLING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "308 ft",
@@ -1553,7 +1553,7 @@ describe('google directions', function () {
                                                 "lng": -77.0461566
                                             },
                                             "travel_mode": "BICYCLING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "479 ft",
@@ -1577,21 +1577,21 @@ describe('google directions', function () {
                                                 "lng": -77.0472262
                                             },
                                             "travel_mode": "BICYCLING"
-                  }
-               ],
+                                        }
+                                    ],
                                     "via_waypoint": []
-            }
-         ],
+                                }
+                            ],
                             "overview_polyline": {
                                 "points": "POINTS"
                             },
                             "summary": "Mt Vernon Trail",
                             "warnings": [
-            "Bicycling directions are in beta. Use caution – This route may contain streets that aren't suited for bicycling."
-         ],
+                                "Bicycling directions are in beta. Use caution – This route may contain streets that aren't suited for bicycling."
+                            ],
                             "waypoint_order": []
-      }
-   ],
+                        }
+                    ],
                     "status": "OK"
                 }, {
                     'content-type': 'application/json; charset=UTF-8',
@@ -1624,18 +1624,18 @@ describe('google directions', function () {
 
     it("should filter based on avoid set", function (done) {
         helper.load([googleNode, directionsNode], [{
-                id: "input",
-                type: "helper",
-                wires: [["directions"]]
-     }, {
-                id: "directions",
-                type: "google directions",
-                wires: [["output"]],
-     }, {
-                id: "output",
-                type: "helper"
-     }
-    ], function () {
+            id: "input",
+            type: "helper",
+            wires: [["directions"]]
+        }, {
+            id: "directions",
+            type: "google directions",
+            wires: [["output"]],
+        }, {
+            id: "output",
+            type: "helper"
+        }
+        ], function () {
             nock('https://maps.googleapis.com:443')
                 .get('/maps/api/directions/json?key=KEY&origin=Washington%2C%20DC&destination=Baltimore%2C%20MD&avoid=highways')
                 .reply(200, {
@@ -1695,7 +1695,7 @@ describe('google directions', function () {
                                                 "lng": -77.03690619999999
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "161 ft",
@@ -1718,7 +1718,7 @@ describe('google directions', function () {
                                                 "lng": -77.03610239999999
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.3 mi",
@@ -1742,7 +1742,7 @@ describe('google directions', function () {
                                                 "lng": -77.0357143
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "4.2 mi",
@@ -1766,7 +1766,7 @@ describe('google directions', function () {
                                                 "lng": -77.0302051
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "1.5 mi",
@@ -1790,7 +1790,7 @@ describe('google directions', function () {
                                                 "lng": -76.9608492
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "24.1 mi",
@@ -1813,7 +1813,7 @@ describe('google directions', function () {
                                                 "lng": -76.9407635
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "5.3 mi",
@@ -1837,7 +1837,7 @@ describe('google directions', function () {
                                                 "lng": -76.6955114
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.2 mi",
@@ -1861,7 +1861,7 @@ describe('google directions', function () {
                                                 "lng": -76.6448599
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "1.9 mi",
@@ -1885,7 +1885,7 @@ describe('google directions', function () {
                                                 "lng": -76.64502499999999
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.3 mi",
@@ -1909,7 +1909,7 @@ describe('google directions', function () {
                                                 "lng": -76.6086858
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.2 mi",
@@ -1933,19 +1933,19 @@ describe('google directions', function () {
                                                 "lng": -76.6089855
                                             },
                                             "travel_mode": "DRIVING"
-                  }
-               ],
+                                        }
+                                    ],
                                     "via_waypoint": []
-            }
-         ],
+                                }
+                            ],
                             "overview_polyline": {
                                 "points": "POINTS"
                             },
                             "summary": "U.S. 1 N",
                             "warnings": [],
                             "waypoint_order": []
-      }
-   ],
+                        }
+                    ],
                     "status": "OK"
                 }, {
                     'content-type': 'application/json; charset=UTF-8',
@@ -1976,18 +1976,18 @@ describe('google directions', function () {
 
     it("should provide alternatives", function (done) {
         helper.load([googleNode, directionsNode], [{
-                id: "input",
-                type: "helper",
-                wires: [["directions"]]
-     }, {
-                id: "directions",
-                type: "google directions",
-                wires: [["output"]],
-     }, {
-                id: "output",
-                type: "helper"
-     }
-    ], function () {
+            id: "input",
+            type: "helper",
+            wires: [["directions"]]
+        }, {
+            id: "directions",
+            type: "google directions",
+            wires: [["output"]],
+        }, {
+            id: "output",
+            type: "helper"
+        }
+        ], function () {
             nock('https://maps.googleapis.com:443')
                 .get('/maps/api/directions/json?key=KEY&origin=Washington%2C%20DC&destination=Baltimore%2C%20MD&alternatives=true')
                 .reply(200, {
@@ -2047,7 +2047,7 @@ describe('google directions', function () {
                                                 "lng": -77.03690619999999
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.7 mi",
@@ -2070,7 +2070,7 @@ describe('google directions', function () {
                                                 "lng": -77.0363313
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.1 mi",
@@ -2093,7 +2093,7 @@ describe('google directions', function () {
                                                 "lng": -77.0239636
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "4.8 mi",
@@ -2116,7 +2116,7 @@ describe('google directions', function () {
                                                 "lng": -77.0221461
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.5 mi",
@@ -2139,7 +2139,7 @@ describe('google directions', function () {
                                                 "lng": -76.93857989999999
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "18.3 mi",
@@ -2163,7 +2163,7 @@ describe('google directions', function () {
                                                 "lng": -76.93080519999999
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "12.0 mi",
@@ -2186,7 +2186,7 @@ describe('google directions', function () {
                                                 "lng": -76.7553332
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "1.0 mi",
@@ -2209,7 +2209,7 @@ describe('google directions', function () {
                                                 "lng": -76.63005249999999
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "354 ft",
@@ -2232,7 +2232,7 @@ describe('google directions', function () {
                                                 "lng": -76.622349
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.7 mi",
@@ -2256,7 +2256,7 @@ describe('google directions', function () {
                                                 "lng": -76.62209059999999
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.3 mi",
@@ -2280,7 +2280,7 @@ describe('google directions', function () {
                                                 "lng": -76.6086858
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.2 mi",
@@ -2304,18 +2304,18 @@ describe('google directions', function () {
                                                 "lng": -76.6089855
                                             },
                                             "travel_mode": "DRIVING"
-                  }
-               ],
+                                        }
+                                    ],
                                     "via_waypoint": []
-            }
-         ],
+                                }
+                            ],
                             "overview_polyline": {
                                 "points": "POINTS"
                             },
                             "summary": "MD-295 N and Baltimore-Washington Pkwy",
                             "warnings": [],
                             "waypoint_order": []
-      },
+                        },
                         {
                             "bounds": {
                                 "northeast": {
@@ -2371,7 +2371,7 @@ describe('google directions', function () {
                                                 "lng": -77.03690619999999
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.1 mi",
@@ -2394,7 +2394,7 @@ describe('google directions', function () {
                                                 "lng": -77.0362911
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "5.7 mi",
@@ -2417,7 +2417,7 @@ describe('google directions', function () {
                                                 "lng": -77.03647749999999
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "1.1 mi",
@@ -2441,7 +2441,7 @@ describe('google directions', function () {
                                                 "lng": -77.0361771
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.4 mi",
@@ -2465,7 +2465,7 @@ describe('google directions', function () {
                                                 "lng": -77.0389577
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.1 mi",
@@ -2488,7 +2488,7 @@ describe('google directions', function () {
                                                 "lng": -77.041465
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "4.5 mi",
@@ -2512,7 +2512,7 @@ describe('google directions', function () {
                                                 "lng": -77.03975819999999
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "1.3 mi",
@@ -2536,7 +2536,7 @@ describe('google directions', function () {
                                                 "lng": -76.95912679999999
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "18.4 mi",
@@ -2559,7 +2559,7 @@ describe('google directions', function () {
                                                 "lng": -76.94748229999999
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "6.5 mi",
@@ -2583,7 +2583,7 @@ describe('google directions', function () {
                                                 "lng": -76.7231611
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.6 mi",
@@ -2607,7 +2607,7 @@ describe('google directions', function () {
                                                 "lng": -76.63131229999999
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.9 mi",
@@ -2630,7 +2630,7 @@ describe('google directions', function () {
                                                 "lng": -76.6222576
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.3 mi",
@@ -2654,7 +2654,7 @@ describe('google directions', function () {
                                                 "lng": -76.61902139999999
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.2 mi",
@@ -2678,7 +2678,7 @@ describe('google directions', function () {
                                                 "lng": -76.6133052
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.2 mi",
@@ -2701,7 +2701,7 @@ describe('google directions', function () {
                                                 "lng": -76.6123047
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.1 mi",
@@ -2725,7 +2725,7 @@ describe('google directions', function () {
                                                 "lng": -76.612295
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "276 ft",
@@ -2749,7 +2749,7 @@ describe('google directions', function () {
                                                 "lng": -76.61022389999999
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.1 mi",
@@ -2773,8 +2773,8 @@ describe('google directions', function () {
                                                 "lng": -76.61026769999999
                                             },
                                             "travel_mode": "DRIVING"
-                  }
-               ],
+                                        }
+                                    ],
                                     "via_waypoint": [
                                         {
                                             "location": {
@@ -2783,18 +2783,18 @@ describe('google directions', function () {
                                             },
                                             "step_index": 8,
                                             "step_interpolation": 0.1436067259480345
-                  }
-               ]
-            }
-         ],
+                                        }
+                                    ]
+                                }
+                            ],
                             "overview_polyline": {
                                 "points": "POINTS"
                             },
                             "summary": "I-95 N",
                             "warnings": [],
                             "waypoint_order": []
-      }
-   ],
+                        }
+                    ],
                     "status": "OK"
                 }, {
                     'content-type': 'application/json; charset=UTF-8',
@@ -2824,18 +2824,18 @@ describe('google directions', function () {
 
     it("should use waypoints", function (done) {
         helper.load([googleNode, directionsNode], [{
-                id: "input",
-                type: "helper",
-                wires: [["directions"]]
-     }, {
-                id: "directions",
-                type: "google directions",
-                wires: [["output"]],
-     }, {
-                id: "output",
-                type: "helper"
-     }
-    ], function () {
+            id: "input",
+            type: "helper",
+            wires: [["directions"]]
+        }, {
+            id: "directions",
+            type: "google directions",
+            wires: [["output"]],
+        }, {
+            id: "output",
+            type: "helper"
+        }
+        ], function () {
             nock('https://maps.googleapis.com:443')
                 .get('/maps/api/directions/json?key=KEY&origin=Washington%2C%20DC&destination=Baltimore%2C%20MD&waypoints=Arlington%2C%20VA')
                 .reply(200, {
@@ -2895,7 +2895,7 @@ describe('google directions', function () {
                                                 "lng": -77.03690619999999
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "174 ft",
@@ -2918,7 +2918,7 @@ describe('google directions', function () {
                                                 "lng": -77.0369797
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.2 mi",
@@ -2942,7 +2942,7 @@ describe('google directions', function () {
                                                 "lng": -77.03741939999999
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.2 mi",
@@ -2966,7 +2966,7 @@ describe('google directions', function () {
                                                 "lng": -77.04103719999999
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.4 mi",
@@ -2989,7 +2989,7 @@ describe('google directions', function () {
                                                 "lng": -77.0395137
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.2 mi",
@@ -3013,7 +3013,7 @@ describe('google directions', function () {
                                                 "lng": -77.0394534
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.1 mi",
@@ -3036,7 +3036,7 @@ describe('google directions', function () {
                                                 "lng": -77.0417212
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.4 mi",
@@ -3060,7 +3060,7 @@ describe('google directions', function () {
                                                 "lng": -77.04431319999999
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.7 mi",
@@ -3084,7 +3084,7 @@ describe('google directions', function () {
                                                 "lng": -77.0509225
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "463 ft",
@@ -3108,7 +3108,7 @@ describe('google directions', function () {
                                                 "lng": -77.06218109999999
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.3 mi",
@@ -3132,7 +3132,7 @@ describe('google directions', function () {
                                                 "lng": -77.0637985
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.9 mi",
@@ -3155,7 +3155,7 @@ describe('google directions', function () {
                                                 "lng": -77.06860230000001
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "56 ft",
@@ -3179,7 +3179,7 @@ describe('google directions', function () {
                                                 "lng": -77.08245239999999
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "223 ft",
@@ -3203,7 +3203,7 @@ describe('google directions', function () {
                                                 "lng": -77.08263359999999
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.1 mi",
@@ -3227,7 +3227,7 @@ describe('google directions', function () {
                                                 "lng": -77.0833427
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "449 ft",
@@ -3251,7 +3251,7 @@ describe('google directions', function () {
                                                 "lng": -77.0849996
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.7 mi",
@@ -3274,7 +3274,7 @@ describe('google directions', function () {
                                                 "lng": -77.08636109999999
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.5 mi",
@@ -3298,10 +3298,10 @@ describe('google directions', function () {
                                                 "lng": -77.0985608
                                             },
                                             "travel_mode": "DRIVING"
-                  }
-               ],
+                                        }
+                                    ],
                                     "via_waypoint": []
-            },
+                                },
                                 {
                                     "distance": {
                                         "text": "45.7 mi",
@@ -3344,7 +3344,7 @@ describe('google directions', function () {
                                                 "lng": -77.10675959999999
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.3 mi",
@@ -3368,7 +3368,7 @@ describe('google directions', function () {
                                                 "lng": -77.0988734
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "1.9 mi",
@@ -3392,7 +3392,7 @@ describe('google directions', function () {
                                                 "lng": -77.09296920000001
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "2.2 mi",
@@ -3415,7 +3415,7 @@ describe('google directions', function () {
                                                 "lng": -77.06979799999999
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "1.1 mi",
@@ -3439,7 +3439,7 @@ describe('google directions', function () {
                                                 "lng": -77.03721899999999
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "1.9 mi",
@@ -3463,7 +3463,7 @@ describe('google directions', function () {
                                                 "lng": -77.0181583
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.3 mi",
@@ -3487,7 +3487,7 @@ describe('google directions', function () {
                                                 "lng": -76.9899106
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "4.4 mi",
@@ -3511,7 +3511,7 @@ describe('google directions', function () {
                                                 "lng": -76.98483779999999
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "18.7 mi",
@@ -3535,7 +3535,7 @@ describe('google directions', function () {
                                                 "lng": -76.9323079
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "12.0 mi",
@@ -3558,7 +3558,7 @@ describe('google directions', function () {
                                                 "lng": -76.7553332
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "1.0 mi",
@@ -3581,7 +3581,7 @@ describe('google directions', function () {
                                                 "lng": -76.63005249999999
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "354 ft",
@@ -3604,7 +3604,7 @@ describe('google directions', function () {
                                                 "lng": -76.622349
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.7 mi",
@@ -3628,7 +3628,7 @@ describe('google directions', function () {
                                                 "lng": -76.62209059999999
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.3 mi",
@@ -3652,7 +3652,7 @@ describe('google directions', function () {
                                                 "lng": -76.6086858
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.2 mi",
@@ -3676,19 +3676,19 @@ describe('google directions', function () {
                                                 "lng": -76.6089855
                                             },
                                             "travel_mode": "DRIVING"
-                  }
-               ],
+                                        }
+                                    ],
                                     "via_waypoint": []
-            }
-         ],
+                                }
+                            ],
                             "overview_polyline": {
                                 "points": "POINTS"
                             },
                             "summary": "MD-295 N and Baltimore-Washington Pkwy",
                             "warnings": [],
                             "waypoint_order": [0]
-      }
-   ],
+                        }
+                    ],
                     "status": "OK"
                 }, {
                     'content-type': 'application/json; charset=UTF-8',
@@ -3719,18 +3719,18 @@ describe('google directions', function () {
 
     it("should optimize waypoints", function (done) {
         helper.load([googleNode, directionsNode], [{
-                id: "input",
-                type: "helper",
-                wires: [["directions"]]
-     }, {
-                id: "directions",
-                type: "google directions",
-                wires: [["output"]],
-     }, {
-                id: "output",
-                type: "helper"
-     }
-    ], function () {
+            id: "input",
+            type: "helper",
+            wires: [["directions"]]
+        }, {
+            id: "directions",
+            type: "google directions",
+            wires: [["output"]],
+        }, {
+            id: "output",
+            type: "helper"
+        }
+        ], function () {
             nock('https://maps.googleapis.com:443')
                 .get('/maps/api/directions/json?key=KEY&origin=Washington%2C%20DC&destination=Baltimore%2C%20MD&waypoints=optimize%3Atrue%7CAlexandria%2C%20VA%7CArlington%2C%20VA')
                 .reply(200, {
@@ -3790,7 +3790,7 @@ describe('google directions', function () {
                                                 "lng": -77.03690619999999
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "174 ft",
@@ -3813,7 +3813,7 @@ describe('google directions', function () {
                                                 "lng": -77.0369797
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.2 mi",
@@ -3837,7 +3837,7 @@ describe('google directions', function () {
                                                 "lng": -77.03741939999999
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.2 mi",
@@ -3861,7 +3861,7 @@ describe('google directions', function () {
                                                 "lng": -77.04103719999999
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.4 mi",
@@ -3884,7 +3884,7 @@ describe('google directions', function () {
                                                 "lng": -77.0395137
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.2 mi",
@@ -3908,7 +3908,7 @@ describe('google directions', function () {
                                                 "lng": -77.0394534
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.1 mi",
@@ -3931,7 +3931,7 @@ describe('google directions', function () {
                                                 "lng": -77.0417212
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.4 mi",
@@ -3955,7 +3955,7 @@ describe('google directions', function () {
                                                 "lng": -77.04431319999999
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.7 mi",
@@ -3979,7 +3979,7 @@ describe('google directions', function () {
                                                 "lng": -77.0509225
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "463 ft",
@@ -4003,7 +4003,7 @@ describe('google directions', function () {
                                                 "lng": -77.06218109999999
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.3 mi",
@@ -4027,7 +4027,7 @@ describe('google directions', function () {
                                                 "lng": -77.0637985
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.9 mi",
@@ -4050,7 +4050,7 @@ describe('google directions', function () {
                                                 "lng": -77.06860230000001
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "56 ft",
@@ -4074,7 +4074,7 @@ describe('google directions', function () {
                                                 "lng": -77.08245239999999
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "223 ft",
@@ -4098,7 +4098,7 @@ describe('google directions', function () {
                                                 "lng": -77.08263359999999
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.1 mi",
@@ -4122,7 +4122,7 @@ describe('google directions', function () {
                                                 "lng": -77.0833427
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "449 ft",
@@ -4146,7 +4146,7 @@ describe('google directions', function () {
                                                 "lng": -77.0849996
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.7 mi",
@@ -4169,7 +4169,7 @@ describe('google directions', function () {
                                                 "lng": -77.08636109999999
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.5 mi",
@@ -4193,10 +4193,10 @@ describe('google directions', function () {
                                                 "lng": -77.0985608
                                             },
                                             "travel_mode": "DRIVING"
-                  }
-               ],
+                                        }
+                                    ],
                                     "via_waypoint": []
-            },
+                                },
                                 {
                                     "distance": {
                                         "text": "9.5 mi",
@@ -4239,7 +4239,7 @@ describe('google directions', function () {
                                                 "lng": -77.10675959999999
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.3 mi",
@@ -4263,7 +4263,7 @@ describe('google directions', function () {
                                                 "lng": -77.0988734
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "1.9 mi",
@@ -4287,7 +4287,7 @@ describe('google directions', function () {
                                                 "lng": -77.09296920000001
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "1.5 mi",
@@ -4310,7 +4310,7 @@ describe('google directions', function () {
                                                 "lng": -77.06979799999999
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.2 mi",
@@ -4334,7 +4334,7 @@ describe('google directions', function () {
                                                 "lng": -77.0459805
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "4.8 mi",
@@ -4358,7 +4358,7 @@ describe('google directions', function () {
                                                 "lng": -77.04193840000001
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "299 ft",
@@ -4382,7 +4382,7 @@ describe('google directions', function () {
                                                 "lng": -77.0470725
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "420 ft",
@@ -4406,7 +4406,7 @@ describe('google directions', function () {
                                                 "lng": -77.0481125
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "302 ft",
@@ -4430,7 +4430,7 @@ describe('google directions', function () {
                                                 "lng": -77.048355
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "387 ft",
@@ -4454,10 +4454,10 @@ describe('google directions', function () {
                                                 "lng": -77.0473016
                                             },
                                             "travel_mode": "DRIVING"
-                  }
-               ],
+                                        }
+                                    ],
                                     "via_waypoint": []
-            },
+                                },
                                 {
                                     "distance": {
                                         "text": "46.2 mi",
@@ -4500,7 +4500,7 @@ describe('google directions', function () {
                                                 "lng": -77.0469806
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.6 mi",
@@ -4523,7 +4523,7 @@ describe('google directions', function () {
                                                 "lng": -77.04154849999999
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "1.1 mi",
@@ -4547,7 +4547,7 @@ describe('google directions', function () {
                                                 "lng": -77.03721899999999
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "1.9 mi",
@@ -4571,7 +4571,7 @@ describe('google directions', function () {
                                                 "lng": -77.0181583
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.3 mi",
@@ -4595,7 +4595,7 @@ describe('google directions', function () {
                                                 "lng": -76.9899106
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "4.4 mi",
@@ -4619,7 +4619,7 @@ describe('google directions', function () {
                                                 "lng": -76.98483779999999
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "18.7 mi",
@@ -4643,7 +4643,7 @@ describe('google directions', function () {
                                                 "lng": -76.9323079
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "12.0 mi",
@@ -4666,7 +4666,7 @@ describe('google directions', function () {
                                                 "lng": -76.7553332
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "1.0 mi",
@@ -4689,7 +4689,7 @@ describe('google directions', function () {
                                                 "lng": -76.63005249999999
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "354 ft",
@@ -4712,7 +4712,7 @@ describe('google directions', function () {
                                                 "lng": -76.622349
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.7 mi",
@@ -4736,7 +4736,7 @@ describe('google directions', function () {
                                                 "lng": -76.62209059999999
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.3 mi",
@@ -4760,7 +4760,7 @@ describe('google directions', function () {
                                                 "lng": -76.6086858
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.2 mi",
@@ -4784,19 +4784,19 @@ describe('google directions', function () {
                                                 "lng": -76.6089855
                                             },
                                             "travel_mode": "DRIVING"
-                  }
-               ],
+                                        }
+                                    ],
                                     "via_waypoint": []
-            }
-         ],
+                                }
+                            ],
                             "overview_polyline": {
                                 "points": "POINTS"
                             },
                             "summary": "MD-295 N and Baltimore-Washington Pkwy",
                             "warnings": [],
                             "waypoint_order": [1, 0]
-      }
-   ],
+                        }
+                    ],
                     "status": "OK"
                 }, {
                     'content-type': 'application/json; charset=UTF-8',
@@ -4828,18 +4828,18 @@ describe('google directions', function () {
 
     it("should return metric units", function (done) {
         helper.load([googleNode, directionsNode], [{
-                id: "input",
-                type: "helper",
-                wires: [["directions"]]
-     }, {
-                id: "directions",
-                type: "google directions",
-                wires: [["output"]],
-     }, {
-                id: "output",
-                type: "helper"
-     }
-    ], function () {
+            id: "input",
+            type: "helper",
+            wires: [["directions"]]
+        }, {
+            id: "directions",
+            type: "google directions",
+            wires: [["output"]],
+        }, {
+            id: "output",
+            type: "helper"
+        }
+        ], function () {
             nock('https://maps.googleapis.com:443')
                 .get('/maps/api/directions/json?key=KEY&origin=Washington%2C%20DC&destination=Baltimore%2C%20MD&units=metric')
                 .reply(200, {
@@ -4899,7 +4899,7 @@ describe('google directions', function () {
                                                 "lng": -77.03690619999999
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "1.2 km",
@@ -4922,7 +4922,7 @@ describe('google directions', function () {
                                                 "lng": -77.0363313
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.2 km",
@@ -4945,7 +4945,7 @@ describe('google directions', function () {
                                                 "lng": -77.0239636
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "7.7 km",
@@ -4968,7 +4968,7 @@ describe('google directions', function () {
                                                 "lng": -77.0221461
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.9 km",
@@ -4991,7 +4991,7 @@ describe('google directions', function () {
                                                 "lng": -76.93857989999999
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "29.4 km",
@@ -5015,7 +5015,7 @@ describe('google directions', function () {
                                                 "lng": -76.93080519999999
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "19.2 km",
@@ -5038,7 +5038,7 @@ describe('google directions', function () {
                                                 "lng": -76.7553332
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "1.7 km",
@@ -5061,7 +5061,7 @@ describe('google directions', function () {
                                                 "lng": -76.63005249999999
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.1 km",
@@ -5084,7 +5084,7 @@ describe('google directions', function () {
                                                 "lng": -76.622349
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "1.2 km",
@@ -5108,7 +5108,7 @@ describe('google directions', function () {
                                                 "lng": -76.62209059999999
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.4 km",
@@ -5132,7 +5132,7 @@ describe('google directions', function () {
                                                 "lng": -76.6086858
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.3 km",
@@ -5156,19 +5156,19 @@ describe('google directions', function () {
                                                 "lng": -76.6089855
                                             },
                                             "travel_mode": "DRIVING"
-                  }
-               ],
+                                        }
+                                    ],
                                     "via_waypoint": []
-            }
-         ],
+                                }
+                            ],
                             "overview_polyline": {
                                 "points": "w`nlFtgeuMZy@Ay@J}ARmAx@qCvI{]v@}DvHyZLwA?g@?aIFMA}AKg@qEkQsDkOwLsf@qM{h@cB{G_BuGYg@cBgHcBcHeEyPq@kCk@sC_VyaAeAyEOcCGuMKuQDgFSeYXsQ^iN`@qWFoHK}BQ{@aCcHwBuFy@sBiAkDa@{BSgDCuCP{D|D_c@TgEByEQ{GaAmJq@eEoBiKaCwGqCaFmDkEkJiJQWoFaE}GoEeR}L_EaDmBuB_CgDsCgGgDeLmCmIoBiEeEeGsBmBkDeCqJeEiC{AUO{DcDeCqCwDgEaAeAiDyCqBuAcB{@yCeAaCk@eDc@yCMcJRmILaDMcEk@wEsAuB}@eDmBqLeIqBeAyBaAkCm@mEm@uGW}DQoD_@{Bg@qEyAwD}AiG}DeGiEmFaDwDkBuH_DyBeAkDwBcCeByMsMyD_DkD{BeGsCgN{DyMqDkIyC{E{BsDyBoGsE_EwDcFyFs@aAyE{G}D{GgEqK_@oAcAcE{FyZw@mEaCoJyB{GeFuLmCyEeAyAoCsDmFgF}DiCaCqAcEaB}EgB}Ai@kGcBcGqAuQ{DaR{D{NcDkHoBuCw@qKeDsQgGi\\wLqYgL_P_H_UkKsQaJ}HiE}[eQwHoDyEiBcE_B}NwFcLmEoPoGgFaC}LaGkR}KaQyLuOwL_OmMeL{KeJkKaEyFwReZuNaTqNiQuMqNkPmPcMaN{MsPgDsEaKkOaFiIcIuMmFoIeH_KwWu\\{GaJkH}KqGuK_NcV_EuGyEgH}GeJiEeFqFcGsFoFoKcJaLeIaNsIkIuEgJsEwRyIgRgHiX_Ju_@aNqF_CoEiCsDkCeHyGueAgkAyEcFaIqHyPcO{{@yu@an@ki@mVcTeFoEyEwE}FuHyCaFoDwHwBwFcAeDeEiO{GeVkCyJWw@cCiGmDgGyCoDyCmCkDgCo@q@QMqBsB}AoBcCkDwQkXeDoFyAoCwAcDuC_JqIu]gSqx@s@oDaDwMgGcVsBaG{CsGgByCsBuCeE{EwDiD{DeCiC{@wAYsIy@wS_BmGi@}WqBaPsAwQ}@qHk@sCe@yC}@sE}BsDqC{CiDyEwGcH}JqTu[eC_CuBeAgDw@yIq@mRsAmIk@yO[_DKaFU}Bg@iD{AcCyBk@q@oQaU_PoTwB}BcCgB_HkCaBo@iGwByD{AgA_@{@MsBIcNXc@?w@Mo@[q@u@_AeBa@Wy@Qm@@_@@AmGIsGAe@_@wYWuSMgLCiC?OeCHyFLkKb@VrGLjJ"
                             },
                             "summary": "MD-295 N and Baltimore-Washington Pkwy",
                             "warnings": [],
                             "waypoint_order": []
-      }
-   ],
+                        }
+                    ],
                     "status": "OK"
                 }, {
                     'content-type': 'application/json; charset=UTF-8',
@@ -5199,18 +5199,18 @@ describe('google directions', function () {
 
     it("should return metric units", function (done) {
         helper.load([googleNode, directionsNode], [{
-                id: "input",
-                type: "helper",
-                wires: [["directions"]]
-     }, {
-                id: "directions",
-                type: "google directions",
-                wires: [["output"]],
-     }, {
-                id: "output",
-                type: "helper"
-     }
-    ], function () {
+            id: "input",
+            type: "helper",
+            wires: [["directions"]]
+        }, {
+            id: "directions",
+            type: "google directions",
+            wires: [["output"]],
+        }, {
+            id: "output",
+            type: "helper"
+        }
+        ], function () {
             nock('https://maps.googleapis.com:443')
                 .get('/maps/api/directions/json?key=KEY&origin=Madrid&destination=Toledo&region=es')
                 .reply(200, {
@@ -5270,7 +5270,7 @@ describe('google directions', function () {
                                                 "lng": -3.7037799
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.4 km",
@@ -5293,7 +5293,7 @@ describe('google directions', function () {
                                                 "lng": -3.7023092
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.2 km",
@@ -5316,7 +5316,7 @@ describe('google directions', function () {
                                                 "lng": -3.6971516
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "26 m",
@@ -5340,7 +5340,7 @@ describe('google directions', function () {
                                                 "lng": -3.694626399999999
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.7 km",
@@ -5364,7 +5364,7 @@ describe('google directions', function () {
                                                 "lng": -3.694443
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "36 m",
@@ -5387,7 +5387,7 @@ describe('google directions', function () {
                                                 "lng": -3.692322
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.1 km",
@@ -5411,7 +5411,7 @@ describe('google directions', function () {
                                                 "lng": -3.6922241
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.2 km",
@@ -5434,7 +5434,7 @@ describe('google directions', function () {
                                                 "lng": -3.6928509
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "3.1 km",
@@ -5458,7 +5458,7 @@ describe('google directions', function () {
                                                 "lng": -3.694192
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.4 km",
@@ -5481,7 +5481,7 @@ describe('google directions', function () {
                                                 "lng": -3.7171448
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "64.5 km",
@@ -5504,7 +5504,7 @@ describe('google directions', function () {
                                                 "lng": -3.718727899999999
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.9 km",
@@ -5528,7 +5528,7 @@ describe('google directions', function () {
                                                 "lng": -4.0196613
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.6 km",
@@ -5552,7 +5552,7 @@ describe('google directions', function () {
                                                 "lng": -4.0209104
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.4 km",
@@ -5576,7 +5576,7 @@ describe('google directions', function () {
                                                 "lng": -4.021372500000001
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.2 km",
@@ -5599,7 +5599,7 @@ describe('google directions', function () {
                                                 "lng": -4.0230983
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.2 km",
@@ -5623,7 +5623,7 @@ describe('google directions', function () {
                                                 "lng": -4.024071999999999
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "0.2 km",
@@ -5647,7 +5647,7 @@ describe('google directions', function () {
                                                 "lng": -4.025026599999999
                                             },
                                             "travel_mode": "DRIVING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "40 m",
@@ -5671,19 +5671,19 @@ describe('google directions', function () {
                                                 "lng": -4.027066
                                             },
                                             "travel_mode": "DRIVING"
-                  }
-               ],
+                                        }
+                                    ],
                                     "via_waypoint": []
-            }
-         ],
+                                }
+                            ],
                             "overview_polyline": {
                                 "points": "o{tuFrkrUEgC\\}ODoIdByI~@sEv@mEKs@d@e@T@PKdAUrJsCxRuE~Cq@V\\`@FtC~B|CbChSzQvO~MzDrDpHjGnKpJ~RrQz@t@vFtF~AjChA|CbGdSfBlD|DtErP`QjA~@hAd@`OdDpGnAbBCdEV`TrA|h@fDtYvAfCPdu@dFll@fErf@xDdHd@|YbB~RdAvP~@rBBnDb@dCfAdSbPdNrLxStPn[pWrP`N|BjAlBf@tBNfBEzRsCja@mG|SaDhDOdDZvCbAjQhKnSnLfNvHtQrK`k@v\\vtA|x@vNrIlGzClHxBpGrBtBhApBtArBnBtAfB~AtChBbFpAtFbEtU~A~H`BhFzA~CdDvE|E`EnBdAbEzA`u@~PzUfFnJjAbUlAlWrAbLn@tDf@lDz@zCnAnCvAfBnA`EzCZTxEvDvVtRvEpB|Cl@fBJ~FYfk@_KnIsArCIpCR~A^jBt@pBrAnAlApAdBnB~DdWxv@jClHjCvEhDxDvDjCza@vOvwAzh@tSxHxGhDvGjCxIzCfEdAnIlCvWzJhGbCxEbCjEtBrThIbIjClH~AlG|@xLvBrFxAnMtEvL`F~UlIbTfHhUfGxCbAt]|I|^jJvLzCdFhB|EfCvHxFpF~FlD~E`JpPvCjE`DvDtBtBbIbGxYlRbLlHzFjDhJ|Ez]lPr[hOtG~CjFnDpE|EpEvHjBdFpAjFfAfHz@tH~CzXpEda@xFhg@vArLt@tDhAdDhB~CbKvKbM~MnD~EvC`G|BrG~@zDnB`Lt@lCfAfChBpC|A`BlBrAlBz@rCn@bCV`MVzBRvCh@rBt@jCtAhK|HvXvTzSrPxZhVpOlLxLrJ~_@d[vMbLxJnKrDvEvE`H`H`MhHlP~E|NbSvq@zDpK|C~FbEjFfEtDpElCrB|@vDfAnCd@pDXlEBbDI`NcAhKi@rEEnHPhIt@nGdApG~ArHjCtG|CbIzE~YnRna@`X`fApr@hLxHtJ`G~RnMbGvEbGbEjNpHnDlCjDzCvRtMhLjHfEbBpK~ClCdAbGpDlLnIzHtEtKlHlHrEvDpA|IxAdG|AnL|D|DnAjGpAlS`DhGxApj@tSde@dQnUvIjHdDjDzBpC|ArItD~LrElR~EvUlFpFr@jGzAlPzDlHx@pXAhCFnC\\rA^RV`HrDlEpB`EXdCOfI}Az@EhF@z@XRRN@NEFI~@KhLN~GL~C~@?HDJRHZKjAb@vAfAvBpAnGdCpCnBhCpAEVDTPFNKBI?E`DrApBbBLBFANZt@xGEnAOLWn@"
                             },
                             "summary": "A-42",
                             "warnings": [],
                             "waypoint_order": []
-      }
-   ],
+                        }
+                    ],
                     "status": "OK"
                 }, {
                     'content-type': 'application/json; charset=UTF-8',
@@ -5713,18 +5713,18 @@ describe('google directions', function () {
 
     it("should return metric units", function (done) {
         helper.load([googleNode, directionsNode], [{
-                id: "input",
-                type: "helper",
-                wires: [["directions"]]
-     }, {
-                id: "directions",
-                type: "google directions",
-                wires: [["output"]],
-     }, {
-                id: "output",
-                type: "helper"
-     }
-    ], function () {
+            id: "input",
+            type: "helper",
+            wires: [["directions"]]
+        }, {
+            id: "directions",
+            type: "google directions",
+            wires: [["output"]],
+        }, {
+            id: "output",
+            type: "helper"
+        }
+        ], function () {
             nock('https://maps.googleapis.com:443')
                 .get('/maps/api/directions/json?key=KEY&origin=Washington%2C%20DC&destination=Baltimore%2C%20MD&mode=transit')
                 .reply(200, {
@@ -5816,7 +5816,7 @@ describe('google directions', function () {
                                                         "lng": -77.03690619999999
                                                     },
                                                     "travel_mode": "WALKING"
-                        },
+                                                },
                                                 {
                                                     "distance": {
                                                         "text": "240 ft",
@@ -5839,7 +5839,7 @@ describe('google directions', function () {
                                                         "lng": -77.0369851
                                                     },
                                                     "travel_mode": "WALKING"
-                        },
+                                                },
                                                 {
                                                     "distance": {
                                                         "text": "0.2 mi",
@@ -5862,7 +5862,7 @@ describe('google directions', function () {
                                                         "lng": -77.03766379999999
                                                     },
                                                     "travel_mode": "WALKING"
-                        },
+                                                },
                                                 {
                                                     "distance": {
                                                         "text": "0.2 mi",
@@ -5886,10 +5886,10 @@ describe('google directions', function () {
                                                         "lng": -77.04103719999999
                                                     },
                                                     "travel_mode": "WALKING"
-                        }
-                     ],
+                                                }
+                                            ],
                                             "travel_mode": "WALKING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "1.9 mi",
@@ -5943,8 +5943,8 @@ describe('google directions', function () {
                                                             "name": "MET",
                                                             "phone": "1 202-637-7000",
                                                             "url": "http://www.wmata.com/tripplanner"
-                              }
-                           ],
+                                                        }
+                                                    ],
                                                     "color": "#e94333",
                                                     "name": "Metrorail Red Line",
                                                     "short_name": "Red",
@@ -5957,7 +5957,7 @@ describe('google directions', function () {
                                                 "num_stops": 4
                                             },
                                             "travel_mode": "TRANSIT"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "472 ft",
@@ -6001,10 +6001,10 @@ describe('google directions', function () {
                                                         "lng": -77.00640199999999
                                                     },
                                                     "travel_mode": "WALKING"
-                        }
-                     ],
+                                                }
+                                            ],
                                             "travel_mode": "WALKING"
-                  },
+                                        },
                                         {
                                             "distance": {
                                                 "text": "40.1 mi",
@@ -6058,8 +6058,8 @@ describe('google directions', function () {
                                                             "name": "Maryland Transit Administration",
                                                             "phone": "1 410-539-5000",
                                                             "url": "http://mta.maryland.gov/"
-                              }
-                           ],
+                                                        }
+                                                    ],
                                                     "color": "#f27a00",
                                                     "name": "Penn - Washington",
                                                     "short_name": "MARC",
@@ -6073,21 +6073,21 @@ describe('google directions', function () {
                                                 "num_stops": 8
                                             },
                                             "travel_mode": "TRANSIT"
-                  }
-               ],
+                                        }
+                                    ],
                                     "via_waypoint": []
-            }
-         ],
+                                }
+                            ],
                             "overview_polyline": {
                                 "points": "w`nlFtgeuMMNx@tAb@~AtCrLp@lCNp@~J_FfAg@Rk@`^ghACaf@|Ls_@iI}|@}FnAF]yGeCm@QsAe@aCeBcBeAqBq@cB}@mAc@iBk@oAc@mSkF{A_@}Am@{@k@uAqAsAmAsBmC_BwCyAoEsBcJaZ_mAkE{QaBqKe@mEa@aGYkK@uJnGsvDp@a`@hBgfAL{LAcGSsKm@eLkAaMw@gG}@mFaAgFwAgGw@}CwDwLuEcL}B{EiDeGqDuFuDaFcFuFwFmFaKyJ}DuDgEeE{EeFiEoF}IuN{PoYoYcf@cEqGwDmFwHqJ}OgRwRwTaDyCuC{BeYiQyCkBaK}G}F}EeGyG{DqEiLeNeFaG}EeGoEcH}BsEyFqM_Qga@_GiNic@mdA}z@kqBwa@gaAoUag@gVgh@{MgYyJgTeHwOsCoFyEeKqFuK{CaFqC{D}E{GcI{KiKaNeGwGkFeFyFyEyHsFeO{J{VoPwM_JsFsDqCwBaEqDqHsHmSaTmDsDsAiBoEwFmK}LiD_DiEeDiEoCeGuCqEiBgCu@}HcBsJgByFyAuHuCeDaBcEcC}QcLiMcIeNsIqDyBeHeFgDyCwByBgD{DcCgDiHsK}]ii@}L}QqD{EwCaDyCsC{GgFcC{A_G{CoMcGkMaGgDwAeEwA{DgAeDq@_J{Auk@kJiKcBiFaA}OqCyTqDmy@cNeNoBqH_@gGAoDLsCRiKnAyRnC_I`AqHN{D?eLAgQEo_@GcRB}OC}z@[aLe@oD[uGy@gT_Deq@wJwMkBqL_BiM}AwDG{DPaDXyB\\gGhBmNvEy@\\qEzAkSvGcD|@yBb@{Dl@}Eb@_BFoH@{DQ_E_@ar@cKkLcBeH_AcFe@oG[cEEmGWmNa@uBG}AG{Eu@uB]yRuDuCi@mFq@oCO}Ka@yCEwRk@uSc@wWOkRGw]SuEW_Gq@uFoA{DmA}D_BuFuCqDeCsLsImG{EsGwEoMoJ{UeQ{OgL{OeL_QwLeFsCiG{C_B}@wB}AcC}BiDkEaDyFqHqPyDwImTmg@sDmIoCqF}AqB}@y@iCiB_Ae@eBk@{Dw@cE_@uEQwCQkBUsAa@uAm@oA}@gBkB{@uAwAiDg@mBc@mDMcD?}Pq@gn@Ks@m@wAiVq^qTi\\o@eBYuAWgGYeLPw@hAeCtE_HdB_Cd@aAdA{C`B_F\\eA~AfA"
                             },
                             "summary": "",
                             "warnings": [
-            "Walking directions are in beta.    Use caution – This route may be missing sidewalks or pedestrian paths."
-         ],
+                                "Walking directions are in beta.    Use caution – This route may be missing sidewalks or pedestrian paths."
+                            ],
                             "waypoint_order": []
-      }
-   ],
+                        }
+                    ],
                     "status": "OK"
                 }, {
                     'content-type': 'application/json; charset=UTF-8',

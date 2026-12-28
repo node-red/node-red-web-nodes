@@ -97,7 +97,7 @@ module.exports = function(RED) {
                         data.expires_in + (new Date().getTime()/1000);
                     credentials.tokenType = data.token_type;
                     RED.nodes.addCredentials(node.id, credentials);
-                    if (typeof cb !== undefined) {
+                    if (typeof cb === 'function') {
                         cb();
                     }
                 }
@@ -168,7 +168,7 @@ module.exports = function(RED) {
         exponentialBackoff.emit('ready');
     };
 
-    RED.httpAdmin.get('/google-credentials/auth', function(req, res){
+    RED.httpAdmin.get('/google-credentials/auth', function(req, res) {
         if (!req.query.clientId || !req.query.clientSecret ||
             !req.query.id || !req.query.callback) {
             res.send(400);

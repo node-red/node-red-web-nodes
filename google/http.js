@@ -2,8 +2,6 @@
  * A small replacement for the parts of the deprecated `request` module that
  * these nodes use, built on fetch. The callback is (err, response, body).
  */
-/* jshint node: true, strict: global */
-/* global fetch */
 "use strict";
 
 // Encode like `request` did: undefined is left out, arrays and objects use [] keys

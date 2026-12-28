@@ -4,5 +4,6 @@
     "reporter": "spec",
     "timeout": 3000,
     "check-leaks": true,
+    "exit": true,
     "globals": ["expect"]
 }
