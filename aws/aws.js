@@ -12,10 +12,11 @@ module.exports = function(RED) {
         if (this.credentials &&
             this.credentials.accesskeyid && this.credentials.secretaccesskey) {
             this.AWS = require("aws-sdk");
-            this.AWS.config.update({
+            // passed to each S3 client, as the SDK's global config is shared by all config nodes
+            this.keys = {
                 accessKeyId: this.credentials.accesskeyid,
-                secretAccessKey: this.credentials.secretaccesskey,
-            });
+                secretAccessKey: this.credentials.secretaccesskey
+            };
         }
     }
 
@@ -40,7 +41,7 @@ module.exports = function(RED) {
             node.warn(RED._("aws.warn.missing-credentials"));
             return;
         }
-        var options = {region: node.region};
+        var options = Object.assign({region: node.region}, this.awsConfig.keys);
         if (this.awsConfig.endpoint) {
             var endpoint = new AWS.Endpoint(this.awsConfig.endpoint);
             options.endpoint = endpoint;
@@ -160,7 +161,7 @@ module.exports = function(RED) {
             node.warn(RED._("aws.warn.missing-credentials"));
             return;
         }
-        var options = {region: node.region};
+        var options = Object.assign({region: node.region}, this.awsConfig.keys);
         if (this.awsConfig.endpoint) {
             var endpoint = new AWS.Endpoint(this.awsConfig.endpoint);
             options.endpoint = endpoint;
@@ -178,12 +179,12 @@ module.exports = function(RED) {
         var s3 = new AWS.S3(options);
         node.on("input", function(msg) {
             var bucket = node.bucket || msg.bucket;
-            if (bucket === "") {
+            if (!bucket) {
                 node.error(RED._("aws.error.no-bucket-specified"),msg);
                 return;
             }
             var filename = node.filename || msg.filename;
-            if (filename === "") {
+            if (!filename) {
                 node.warn("No filename");
                 node.error(RED._("aws.error.no-filename-specified"),msg);
                 return;
@@ -223,7 +224,7 @@ module.exports = function(RED) {
             node.warn(RED._("aws.warn.missing-credentials"));
             return;
         }
-        var options = {region: node.region};
+        var options = Object.assign({region: node.region}, this.awsConfig.keys);
         if (this.awsConfig.endpoint) {
             var endpoint = new AWS.Endpoint(this.awsConfig.endpoint);
             options.endpoint = endpoint;
@@ -239,23 +240,15 @@ module.exports = function(RED) {
             }
         }
         var s3 = new AWS.S3(options);
-        node.status({fill:"blue",shape:"dot",text:"aws.status.checking-credentials"});
-        s3.listObjects({ Bucket: node.bucket }, function(err) {
-            if (err) {
-                node.warn(err);
-                node.error(RED._("aws.error.aws-s3-error",{err:err}));
-                node.status({fill:"red",shape:"ring",text:"aws.status.error"});
-                return;
-            }
-            node.status({});
+        var acceptInput = function() {
             node.on("input", function(msg) {
                 var bucket = node.bucket || msg.bucket;
-                if (bucket === "") {
+                if (!bucket) {
                     node.error(RED._("aws.error.no-bucket-specified"),msg);
                     return;
                 }
                 var filename = node.filename || msg.filename;
-                if (filename === "") {
+                if (!filename) {
                     node.error(RED._("aws.error.no-filename-specified"),msg);
                     return;
                 }
@@ -264,14 +257,23 @@ module.exports = function(RED) {
                     // TODO: use chunked upload for large files
                     node.status({fill:"blue",shape:"dot",text:"aws.status.uploading"});
                     var stream = fs.createReadStream(localFilename);
+                    var failed = false;
+                    var fail = function(err) {
+                        if (failed) { return; }
+                        failed = true;
+                        stream.destroy();
+                        node.error(err.toString(),msg);
+                        node.status({fill:"red",shape:"ring",text:"aws.status.failed"});
+                    };
+                    // without a listener, an error from the stream is uncaught
+                    stream.on("error", fail);
                     s3.putObject({
                         Bucket: bucket,
                         Body: stream,
                         Key: filename,
                     }, function(err) {
                         if (err) {
-                            node.error(err.toString(),msg);
-                            node.status({fill:"red",shape:"ring",text:"aws.status.failed"});
+                            fail(err);
                             return;
                         }
                         node.status({});
@@ -292,6 +294,23 @@ module.exports = function(RED) {
                     });
                 }
             });
+        };
+
+        if (!node.bucket) {
+            // the bucket comes with each msg, so there is nothing to check yet
+            acceptInput();
+            return;
+        }
+        node.status({fill:"blue",shape:"dot",text:"aws.status.checking-credentials"});
+        s3.listObjects({ Bucket: node.bucket }, function(err) {
+            if (err) {
+                node.warn(err);
+                node.error(RED._("aws.error.aws-s3-error",{err:err}));
+                node.status({fill:"red",shape:"ring",text:"aws.status.error"});
+                return;
+            }
+            node.status({});
+            acceptInput();
         });
     }
     RED.nodes.registerType("amazon s3 out",AmazonS3OutNode);

@@ -407,4 +407,77 @@ describe('aws nodes', function() {
                 });
         });
     });
+
+    describe("credentials and errors", function() {
+        var empty = '<ListBucketResult><IsTruncated>false</IsTruncated></ListBucketResult>';
+
+        afterEach(function() { nock.cleanAll(); });
+
+        function wait() {
+            return new Promise(function(resolve) { setTimeout(resolve, 200); });
+        }
+
+        async function load(nodes, keys) {
+            var credentials = {aws:{accesskeyid:"KEY", secretaccesskey:"secret"}};
+            Object.keys(keys || {}).forEach(function(id) {
+                credentials[id] = {accesskeyid:keys[id], secretaccesskey:"secret"};
+            });
+            await helper.load(awsNode, [{id:"aws", type:"aws-config"}].concat(nodes), credentials);
+            await wait();
+        }
+
+        async function send(msg, config) {
+            await load([Object.assign({id:"n", aws:"aws"}, config)]);
+            var node = helper.getNode("n");
+            var errors = [];
+            node.on("call:error", function(call) { errors.push({text:String(call.firstArg), msg:call.args[1]}); });
+            node.receive(msg);
+            await wait();
+            return errors;
+        }
+
+        it("uses the credentials of each node's own config", async function() {
+            var used = {};
+            nock(/amazonaws/).persist().get(/.*/).reply(function() {
+                var key = String(this.req.headers.authorization).match(/Credential=(\w+)/)[1];
+                used[this.req.headers.host.split(".")[0]] = key;
+                return [200, empty];
+            });
+            await load([
+                {id:"other", type:"aws-config"},
+                {id:"n1", type:"amazon s3 in", aws:"aws", bucket:"one"},
+                {id:"n2", type:"amazon s3 in", aws:"other", bucket:"two"}
+            ], {other:"OTHERKEY"});
+            used.should.eql({one:"KEY", two:"OTHERKEY"});
+        });
+
+        it("reports a local file that does not exist, once and with the msg", async function() {
+            nock(/amazonaws/).persist().get(/.*/).reply(200, empty);
+            var msg = {filename:"f", localFilename:__dirname + "/missing"};
+            var errors = await send(msg, {type:"amazon s3 out", bucket:"b"});
+            errors.length.should.equal(1);
+            errors[0].text.should.match(/ENOENT/);
+            errors[0].msg.should.equal(msg);
+        });
+
+        it("uploads to msg.bucket when the node has no bucket", async function() {
+            var scope = nock("https://fromMsg.s3.eu-west-1.amazonaws.com").put("/f", "x").reply(200);
+            var errors = await send({bucket:"fromMsg", filename:"f", payload:"x"}, {type:"amazon s3 out"});
+            errors.should.eql([]);
+            scope.isDone().should.be.true();
+        });
+
+        ["amazon s3", "amazon s3 out"].forEach(function(type) {
+            [["filename", {payload:"x"}, {bucket:"b"}],
+                ["bucket", {filename:"f", payload:"x"}, {}]
+            ].forEach(function(test) {
+                it(type + " reports a missing " + test[0], async function() {
+                    nock(/amazonaws/).persist().get(/.*/).reply(200, empty);
+                    var errors = await send(test[1], Object.assign({type:type}, test[2]));
+                    errors.length.should.equal(1);
+                    errors[0].text.should.equal("aws.error.no-" + test[0] + "-specified");
+                });
+            });
+        });
+    });
 });
